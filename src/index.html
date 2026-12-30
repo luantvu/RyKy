@@ -505,7 +505,7 @@ const hush=()=>{sayN++;voStop();synth?.cancel()};
 function vmsg(){const m=voice('vi');$('vmsg').textContent=VO&&S.set.nv!==false?'Đang dùng giọng thu sẵn (VieNeu-TTS, giọng Đoan Trang). Chữ cái tiếng Anh vẫn dùng giọng của máy.':!synth?'Trình duyệt này không có giọng đọc. Câu hỏi sẽ kèm chữ và màu gợi ý.':m?'Đang dùng giọng "'+m.name+'". Muốn giọng tự nhiên hơn, vào phần Trợ năng trong Cài đặt của máy, tìm mục Giọng nói, chọn Tiếng Việt và tải bản Nâng cao hoặc Cao cấp nếu có, rồi chọn lại ở trên.':'Chưa thấy giọng tiếng Việt trên máy này. Trên iPad, iPhone, vào phần Trợ năng trong Cài đặt, tìm mục Giọng nói và tải giọng Tiếng Việt. Khi chưa có giọng, câu hỏi sẽ kèm chữ và màu gợi ý.'}
 loadVo();if(synth){loadV();synth.addEventListener?.('voiceschanged',loadV)}else vmsg();
 const conf=()=>{const c=['#e8396b','#ffc21a','#1585b8','#1e9e54','#ff8a3d'];$('fx').innerHTML=Array.from({length:42},()=>`<i style="left:${R(100)}%;background:${any(c)};animation-delay:${R(60)/100}s"></i>`).join('');setTimeout(()=>$('fx').innerHTML='',3200)};
-const praise=(g,x)=>{const n=g?S.set.n1:S.set.n2;return any(['Giỏi quá','Tuyệt vời','Hay lắm',...(x?[]:['Đúng rồi'])])+(n?' '+n:' con')+'!'};
+const praise=(g,x)=>{const n=g?S.set.n1:S.set.n2;return any(['Giỏi quá','Tuyệt vời','Giỏi lắm',...(x?[]:['Đúng rồi'])])+(n?' '+n:' con')+'!'};
 
 /* ---------- Biểu tượng ---------- */
 const ic=(b)=>`<svg viewBox="0 0 24 24" fill="none" stroke="#4a1730" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
@@ -1335,7 +1335,7 @@ const nameOf=m=>m===70?'Si♭':DO[WH.indexOf(m%12)],colr=m=>m===70?'#c9a2ea':NC[
 const press=(m,own)=>{const k=keyEl(m);playN(m);if(k){k.classList.add('on');setTimeout(()=>k.classList.remove('on'),220);
  const b=k.getBoundingClientRect(),i=document.createElement('i');i.textContent=any(['♪','♫','♥','★']);i.style.cssText=`left:${b.left+b.width/2-14}px;color:${dk(NC[Math.max(0,WH.indexOf(m%12))],.25)};--x:${R(60)-30}px`;i.style.setProperty('rotate',R(30)-15+'deg');$('pfx').append(i);setTimeout(()=>i.remove(),1300)}
  const d=$('pdoll');d.classList.remove('hop');d.getBoundingClientRect();d.classList.add('hop');
- if(own&&!demo&&seq[pos]&&seq[pos][0]===m){pos++;if(pos>=seq.length){pos=0;conf();const g=sng;setTimeout(()=>{if(!$('pia').hidden&&g===sng){fb('🎵','Con đàn hay lắm!',2200);sfx.yes()}if(!$('pia').hidden&&g===sng)say(['vi',praise(1,1)+' Con đàn hay lắm!'])},700)}guide()}};
+ if(own&&!demo&&seq[pos]&&seq[pos][0]===m){pos++;if(pos>=seq.length){pos=0;conf();const g=sng;setTimeout(()=>{if(!$('pia').hidden&&g===sng){fb('🎵','Con đàn giỏi lắm!',2200);sfx.yes()}if(!$('pia').hidden&&g===sng)say(['vi',praise(1,1)+' Con đàn giỏi lắm!'])},700)}guide()}};
 const guide=()=>{$('keys').querySelectorAll('.next').forEach(k=>k.classList.remove('next'));const n=seq[pos];if(n&&!demo)keyEl(n[0])?.classList.add('next');
  $('strip').innerHTML=seq.slice(pos,pos+(innerWidth<600?6:9)).map(([m])=>`<i style="background:${colr(m)}">${nameOf(m)}</i>`).join('')};
 const stopDemo=()=>{if(demo){clearTimeout(demo);demo=0}const b=$('demo');if(b)b.textContent='▶ Nghe mẫu'};
