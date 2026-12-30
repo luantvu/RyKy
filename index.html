@@ -86,10 +86,13 @@ section{position:absolute;inset:0;overflow:hidden}
 #stage #doll{inset:auto 0 1.5%;height:92%}
 .bar{position:absolute;left:max(12px,var(--sl));right:12px;top:calc(12px + var(--st));display:flex;gap:10px;justify-content:space-between;z-index:3;pointer-events:none}
 .bar>*{pointer-events:auto}
+#stk{position:absolute;inset:0;pointer-events:none}
+#stk span{position:absolute;transform:translate(-50%,-50%);font-size:clamp(44px,11vmin,74px);line-height:1;pointer-events:auto;touch-action:none;cursor:grab;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+#items .emo{font-size:clamp(44px,8vmin,64px);line-height:1;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 .col{position:absolute;right:12px;bottom:16px;display:grid;gap:12px;z-index:3}
-#ward{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:0}
-#tabs{grid-row:1/3;display:flex;flex-direction:column;gap:6px;padding:10px 0 10px 10px;overflow-y:auto;scrollbar-width:none}
-#tabs button{flex:1 0 58px;max-height:96px;border-radius:20px 0 0 20px;display:grid;place-items:center;background:#c9285a}
+#ward{display:grid;grid-template-columns:148px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:0}
+#tabs{grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:6px;padding:10px 8px}
+#tabs button{border-radius:18px;overflow:hidden;display:grid;place-items:center;background:#c9285a}
 #tabs svg{width:54px;height:54px}
 #tabs [aria-selected=true]{background:var(--paper)}
 #cols{background:var(--paper);display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;padding:14px max(16px,var(--sr)) 6px 16px;justify-items:center}
@@ -140,6 +143,12 @@ section{position:absolute;inset:0;overflow:hidden}
 #boy .bar{right:max(12px,var(--sr))}
 #boy>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #say{position:absolute;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);z-index:3;background:#fff;border-radius:34px;height:68px;padding:0 24px 0 16px;display:flex;align-items:center;gap:14px;box-shadow:0 5px 0 #0002;font-size:clamp(20px,3vw,28px);font-weight:800;white-space:nowrap}
+#dk{position:absolute;z-index:3;left:max(12px,var(--sl));top:calc(92px + var(--st));display:grid;gap:6px;background:#fff;border-radius:24px;padding:6px;box-shadow:0 5px 0 #0002}
+#dk[hidden]{display:none}
+#dk button{width:58px;height:54px;border-radius:18px;font-weight:800;font-size:21px;display:grid;place-items:center;background:none}
+#dk button[aria-pressed=true]{background:#ffd65c}
+#dk svg{width:38px;height:38px}
+@media(max-width:760px){#dk{top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;margin-left:34px}#dk[hidden]{display:none}#dk button{width:48px;height:52px;font-size:18px}}
 #say svg{width:34px;height:34px;flex:none}
 #blob{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:3px solid #0002;flex:none}
 @media(max-width:760px){#say{top:calc(84px + var(--st))}}
@@ -188,12 +197,12 @@ section{position:absolute;inset:0;overflow:hidden}
  #dress{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,54fr) minmax(0,46fr)}
  #ward{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
  #items{grid-row:3;grid-column:1}
- #tabs{grid-row:auto;flex-direction:row;padding:8px 8px 0;overflow-x:auto}
- #tabs{gap:4px}#tabs button{flex:1 1 0;height:60px;border-radius:16px 16px 0 0}
- #tabs svg{width:min(44px,90%);height:44px}
+ #tabs{grid-row:auto;grid-template-columns:repeat(8,1fr);grid-auto-rows:46px;padding:6px 8px;gap:5px}
+ #tabs button{border-radius:14px}
+ #tabs svg{width:min(42px,90%);height:42px}
 }
 @media(max-width:600px){#cols{gap:7px 4px;padding:10px 10px 4px}#items{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 12px calc(20px + var(--sb))}.round{width:54px;height:54px}}
-@media(max-height:480px){#tabs{gap:3px;padding-block:4px}#tabs button{flex:1 1 0;border-radius:12px 0 0 12px}#tabs svg{width:34px;height:34px}#cols{padding:8px max(8px,var(--sr)) 4px 8px;gap:4px}#cols button{border-width:3px}#items{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+@media(max-height:480px){#ward{grid-template-columns:112px minmax(0,1fr)}#tabs{gap:4px;padding:5px}#tabs button{border-radius:12px}#tabs svg{width:38px;height:38px}#cols{padding:8px max(8px,var(--sr)) 4px 8px;gap:4px}#cols button{border-width:3px}#items{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
 @media(min-width:1000px) and (min-height:600px){#items{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}}
 @media(min-width:760px) and (orientation:portrait){#items{grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
@@ -210,6 +219,7 @@ section{position:absolute;inset:0;overflow:hidden}
  <div id="stage">
   <svg id="scene" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <svg id="doll" viewBox="30 10 340 670" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Búp bê"></svg>
+  <div id="stk"></div>
   <div class="bar"><span class="pair"><button class="round" data-home aria-label="Về nhà"></button><button class="round lvl" data-lv="g"></button></span><button class="round" id="giftBtn" aria-label="Hộp quà đố vui"></button></div>
   <div class="col"><button class="round" id="dice" aria-label="Phối đồ ngẫu nhiên"></button><button class="round" id="snap" aria-label="Chụp hình"></button></div>
  </div>
@@ -218,7 +228,8 @@ section{position:absolute;inset:0;overflow:hidden}
 
 <section id="boy" hidden>
  <svg id="site" role="img" aria-label="Công trường"></svg>
- <div class="bar"><span class="pair"><button class="round" data-home aria-label="Về nhà"></button><button class="round lvl" data-lv="b"></button></span><button class="round" id="mode" aria-label="Đổi trò chơi"></button></div>
+ <div class="bar"><span class="pair"><button class="round" data-home aria-label="Về nhà"></button><button class="round lvl" id="blv" data-lv="b"></button></span><button class="round" id="mode" aria-label="Đổi trò chơi"></button></div>
+ <div id="dk" role="group" aria-label="Xúc theo"><button data-dk="b" aria-label="Xúc theo màu"><svg viewBox="0 0 100 100"><circle cx="30" cy="32" r="21" fill="#e2262e"/><circle cx="72" cy="32" r="21" fill="#ffd21f"/><circle cx="51" cy="70" r="21" fill="#1f6fe0"/></svg></button><button data-dk="n" aria-label="Xúc theo số">123</button><button data-dk="c" aria-label="Xúc theo chữ cái">ABC</button></div>
  <button id="say" aria-label="Nghe lại"><span id="sayI"></span><span id="blob"></span><span id="sayT"></span></button>
 </section>
 
@@ -232,13 +243,15 @@ section{position:absolute;inset:0;overflow:hidden}
  <div class="row"><label for="qv">Hỏi tiếng Việt</label><input type="checkbox" id="qv"></div>
  <div class="row"><label for="qe">Hỏi chữ cái tiếng Anh, từ cấp 5</label><input type="checkbox" id="qe"></div>
  <h2>Công trường màu sắc</h2>
- <div class="row"><label for="bl">Cấp độ bé trai</label><select id="bl"></select></div>
+ <div class="row"><label for="bl">Bé trai: xúc theo màu</label><select id="bl"></select></div>
+ <div class="row"><label for="nl">Bé trai: xúc theo số</label><select id="nl"></select></div>
+ <div class="row"><label for="cl">Bé trai: xúc theo chữ</label><select id="cl"></select></div>
  <div class="row"><label for="lang">Đọc tên màu</label><select id="lang"><option value="both">Tiếng Việt trước, Anh sau</option><option value="vi">Chỉ tiếng Việt</option><option value="en">Chỉ tiếng Anh</option></select></div>
  <h2>Tên bé và âm thanh</h2>
  <div class="row"><label for="n1">Tên bé gái</label><input type="text" id="n1" maxlength="20" autocomplete="off" placeholder="Để đọc lời khen"></div>
  <div class="row"><label for="n2">Tên bé trai</label><input type="text" id="n2" maxlength="20" autocomplete="off" placeholder="Để đọc lời khen"></div>
  <div class="row"><label for="snd">Tiếng động</label><input type="checkbox" id="snd"></div>
- <div class="row"><label for="rate">Tốc độ đọc</label><select id="rate"><option value="1">Vừa</option><option value="1.2">Nhanh</option><option value="1.4">Rất nhanh</option></select></div>
+ <div class="row"><label for="rate">Tốc độ đọc</label><select id="rate"><option value="0.9">Chậm</option><option value="1.05">Vừa</option><option value="1.2">Nhanh</option></select></div>
  <div class="row"><label for="vn">Giọng tiếng Việt</label><select id="vn"></select></div>
  <div class="row"><span>Nghe thử giọng đọc</span><button class="big" id="test">Nghe thử</button></div>
  <small id="vmsg"></small>
@@ -258,10 +271,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- Lưu tiến độ: trên máy, và đồng bộ khi đăng nhập ---------- */
 const KEY='goc-choi-v1';
-const fresh=()=>({epoch:0,t:0,look:{dress:'hoa',top:'',bot:'',shoe:'bupbe',hair:'dai',head:'no',hand:'',back:'phong'},
- col:{dress:'#ff6f91',top:'#ffc21a',bot:'#3f7fd6',shoe:'#e8396b',hair:'#5a3222',head:'#e8396b',hand:'#ffc21a'},
- open:[],album:[],n:{math:0,vi:0,en:0,color:0},gl:1,gmax:1,gs:0,bl:1,bmax:1,bs:0,set:{qm:true,qs:false,qv:true,qe:true,rate:1.2,vn:'',lang:'both',n1:'',n2:'',snd:true}});
-const old=o=>{ // bản lưu cũ chưa có cấp độ
+const fresh=()=>({epoch:0,t:0,look:{dress:'hoa',top:'',bot:'',shoe:'bupbe',hair:'dai',head:'no',hand:'',back:'phong',face:'',neck:'',wing:'',pet:'',ch:'mai'},
+ col:{dress:'#ff6f91',top:'#ffc21a',bot:'#3f7fd6',shoe:'#e8396b',hair:'#5a3222',head:'#e8396b',hand:'#ffc21a',face:'#e8396b',neck:'#e8396b',wing:'#ff9fc0',pet:'#ff8a3d'},
+ stick:[], open:[],album:[],n:{math:0,vi:0,en:0,color:0,dso:0,dchu:0},gl:1,gmax:1,gs:0,bl:1,bmax:1,bs:0,nl:1,nmax:1,ns:0,cl:1,cmax:1,cs:0,dk:'b',set:{qm:true,qs:false,qv:true,qe:true,rate:1.05,vn:'',lang:'both',n1:'',n2:'',snd:true}});
+const old=o=>{if(o?.set&&![.9,1.05,1.2].includes(o.set.rate)||o?.set?.rate===1.2&&!o.stick)o.set.rate=1.05; // bản lưu cũ chưa có cấp độ
  if(!o||o.gmax)return{};const g={5:1,10:3,20:6}[o.set?.lv]||(o.lv===20?6:1),c=o.n?.color||0,b={4:1,7:2,10:3}[o.set?.nc]||(c<15?1:c<40?2:3);return{gl:g,gmax:g,bl:b,bmax:b}};
 const fill=o=>{const f=fresh();return{...f,...o,...old(o),look:{...f.look,...o?.look},col:{...f.col,...o?.col},n:{...f.n,...o?.n},set:{...f.set,...o?.set}}};
 let S=fresh();
@@ -276,7 +289,7 @@ const merge=o=>{
  if(o.epoch<S.epoch)return;
  const n=o.t>S.t?o:S, seen=new Set;
  const album=[...S.album,...o.album].filter(a=>!seen.has(a.id)&&seen.add(a.id)).sort((a,b)=>b.id-a.id).slice(0,12);
- S={...n,open:[...new Set([...S.open,...o.open])],album,gmax:Math.max(S.gmax,o.gmax),bmax:Math.max(S.bmax,o.bmax),n:Object.fromEntries(Object.keys(S.n).map(k=>[k,Math.max(S.n[k],o.n[k])]))};
+ S={...n,open:[...new Set([...S.open,...o.open])],album,gmax:Math.max(S.gmax,o.gmax),bmax:Math.max(S.bmax,o.bmax),nmax:Math.max(S.nmax,o.nmax),cmax:Math.max(S.cmax,o.cmax),n:Object.fromEntries(Object.keys(S.n).map(k=>[k,Math.max(S.n[k],o.n[k])]))};
 };
 (async()=>{try{
  const db=await window.claude?.use?.('db'); if(!db)return;
@@ -407,57 +420,266 @@ back:{n:'Khung cảnh',box:'0 0 800 700',list:{
 delete CAT.hand.list.canh;
 function bang(c){return P('M112 186Q98 74 200 72Q302 74 288 186Q284 146 250 124Q236 146 196 146Q214 138 218 122Q180 150 140 140Q118 156 112 186Z',c)+L('M142 106Q186 82 236 98',lt(c,.25),7)}
 function both800(f){return f+`<g transform="matrix(-1 0 0 1 800 0)">${f}</g>`}
+/* ---------- Thêm đồ: dáng váy x tay x họa tiết, và các món vẽ riêng ---------- */
+const W_='#ffffff', G_='#3a9b57', Y_='#ffc21a', K_='#3a1a24';
+const bfly=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${both0(E(-9,-6,9,8,c)+E(-7,7,6,6,lt(c,.35)))}${L('M0 -9V10',K_,3)}</g>`;
+function both0(f){return f+`<g transform="scale(-1 1)">${f}</g>`}
+const berry=(x,y,s,c='#e2262e')=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M0 12C-14 2-12-9 0-8 12-9 14 2 0 12Z',c)}${P('M-9-8L0-4 9-8 0-14Z',G_)}${C(-4,-1,1.3,'#fff2a8')}${C(4,-1,1.3,'#fff2a8')}${C(0,5,1.3,'#fff2a8')}</g>`;
+const cherry=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${L('M-6 5Q-4-6 4-11Q6-2 7 6',G_,2.5)}${C(-6,7,6,'#d92525')}${C(7,8,6,'#d92525')}</g>`;
+const snow=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${L('M-10 0H10M-5-9L5 9M5-9L-5 9',c,2.6)}</g>`;
+const kitty=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-11-2L-10-14-3-9H3L10-14 11-2Q10 10 0 10-10 10-11-2Z',c)}${C(-4,0,1.8,K_)}${C(4,0,1.8,K_)}</g>`;
+const lemon=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${E(0,0,11,8,'#ffe14d')}${P('M9-3l6 3-6 3Z','#ffe14d')}${P('M-9-3Q-16-10-6-10Z',G_)}</g>`;
+const music=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${L('M-4 8V-8L8-11V5',c,3)}${E(-7,8,5,4,c)}${E(5,5,5,4,c)}</g>`;
+const MO={cham:(x,y,s)=>C(x,y,7*s,W_),tim:(x,y,s)=>heart(x,y,s,W_),sao:(x,y,s)=>star(x,y,9*s,'#ffe08a'),hoa:(x,y,s,c)=>flower(x,y,7*s,W_),dau:(x,y,s)=>berry(x,y,s),cherry:(x,y,s)=>cherry(x,y,s),buom:(x,y,s,c)=>bfly(x,y,s,lt(c,.6)),tuyet:(x,y,s)=>snow(x,y,s,W_),meo:(x,y,s)=>kitty(x,y,s,W_),chanh:(x,y,s)=>lemon(x,y,s),nhac:(x,y,s,c)=>music(x,y,s,W_)};
+const SK_={ // đường váy, phần bóng, chỗ đặt họa tiết
+ a:['M165 350Q200 360 235 350Q262 430 296 508Q200 540 104 508Q138 430 165 350Z','M235 350Q262 430 296 508Q262 520 232 524Q236 430 218 354Z',[[146,476],[182,440],[222,484],[260,486],[184,502],[214,414],[172,396]]],
+ dai:['M165 350Q200 360 235 350Q276 470 290 602Q200 632 110 602Q124 470 165 350Z','M235 350Q276 470 290 602Q262 612 236 616Q238 470 216 354Z',[[152,470],[200,430],[234,500],[180,530],[222,390],[256,572],[138,578],[206,586],[168,400]]],
+ phong:['M168 350Q200 360 232 350Q330 430 340 622Q200 660 60 622Q70 430 168 350Z','M232 350Q330 430 340 622Q310 634 272 640Q276 450 214 354Z',[[120,480],[190,420],[260,470],[150,560],[220,530],[296,560],[100,600],[190,612],[270,612],[170,480]]],
+ om:['M164 350Q200 360 236 350Q252 430 250 512Q200 526 150 512Q148 430 164 350Z','M236 350Q252 430 250 512Q238 517 224 519Q230 430 218 354Z',[[168,400],[220,392],[196,434],[170,470],[226,464],[200,498]]],
+ ngan:['M165 350Q200 360 235 350Q282 396 290 456Q200 488 110 456Q118 396 165 350Z','M235 350Q282 396 290 456Q264 466 238 470Q240 400 216 354Z',[[138,436],[178,398],[222,404],[262,436],[200,452]]],
+};
+const SL={khong:c=>'',bong:c=>both(C(150,292,25,lt(c,.3))+L('M134 308Q148 318 162 308',dk(c,.1),5)),coc:c=>slv(c,36,'M160 292Q150 306 146 318'),dai:c=>slv(c,32,ARM),treo:c=>both(P('M160 296Q128 306 126 332Q148 346 166 326Z',lt(c,.35))),xoe:c=>both(P('M160 276Q124 292 114 330Q142 344 164 318Z',lt(c,.25)))};
+const TR={khong:c=>'',no:c=>bow(200,352,.7,W_),nolon:c=>bow(200,350,1.1,lt(c,.6)),dai:c=>L('M165 354Q200 366 235 354',dk(c,.35),10),vang:c=>L('M165 354Q200 366 235 354',Y_,9),co:c=>both(P('M200 276Q166 266 158 288Q178 306 200 288Z',W_)),nut:c=>[300,320,340].map(y=>C(200,y,4.5,W_)).join(''),ren:c=>L('M168 280Q200 306 232 280',W_,7),tapde:c=>P('M176 352H224Q246 420 250 480Q200 500 150 480Q154 420 176 352Z',W_)+L('M165 354Q200 366 235 354',W_,9)+heart(200,430,1.3,lt(c,.3))};
+const hem=(k,c)=>{const e={a:[104,296,508,20],dai:[110,290,602,20],phong:[60,340,622,24],om:[150,250,512,9],ngan:[110,290,456,20]}[k],n=8,w=(e[1]-e[0])/n;return Array.from({length:n},(_,i)=>{const t=(i+.5)/n;return C(e[0]+w*(i+.5),e[2]+4*t*(1-t)*e[3]*.7,w*.62,c)}).join('')};
+const dress=(sk,sl,mo,tr,h)=>c=>(h?hem(sk,lt(c,.6)):'')+P(SK_[sk][0],c)+P(SK_[sk][1],dk(c,.12))+(mo?SK_[sk][2].map(p=>MO[mo](p[0],p[1],1,c)).join(''):'')+P(BOD,c)+SL[sl](c)+TR[tr](c);
+const add=(k,o)=>{for(const i in o){CAT[k].list[i]=o[i][1];NM[k+'.'+i]=o[i][0]}};
+const NM={'dress.hoa':'Váy hoa','dress.caro':'Váy ca rô','dress.aodai':'Áo dài','dress.congchua':'Váy công chúa','dress.cauvong':'Váy cầu vồng','dress.xoe':'Váy xòe tầng','dress.sao':'Váy đêm sao','dress.tienca':'Váy tiên cá','top.tim':'Áo trái tim','top.soc':'Áo kẻ sọc','top.len':'Áo len','top.khoac':'Áo khoác','top.bieno':'Áo nơ','bot.xep':'Chân váy xếp ly','bot.jean':'Quần bò','bot.short':'Quần soóc','bot.tutu':'Váy múa','bot.bi':'Quần chấm bi','shoe.bupbe':'Giày búp bê','shoe.thethao':'Giày thể thao','shoe.ung':'Ủng','shoe.sandal':'Dép xăng đan','shoe.patin':'Giày trượt','shoe.phale':'Giày pha lê','hair.dai':'Tóc dài','hair.haibim':'Tóc hai bên','hair.bui':'Tóc búi','hair.ngan':'Tóc ngắn','hair.xoan':'Tóc xoăn','hair.tetben':'Tóc tết','head.no':'Nơ cài tóc','head.vuong':'Vương miện','head.taimeo':'Tai mèo','head.nonla':'Nón lá','head.vonghoa':'Vòng hoa','head.muled':'Mũ len','head.rom':'Mũ rơm','hand.tui':'Túi xách','hand.bong':'Bóng bay','hand.dua':'Đũa thần','hand.gau':'Gấu bông','hand.kem':'Kem ốc quế','hand.hoa':'Bó hoa','back.phong':'Phòng ngủ','back.congvien':'Công viên','back.laudai':'Lâu đài','back.bien':'Bãi biển','back.tuyet':'Núi tuyết','back.denlong':'Phố đèn lồng'};
+const HOOD=(c,e)=>e+C(200,166,103,c)+P('M158 262H242V290H158Z',c);
+const SUIT=(c,b)=>P('M163 340Q200 356 237 340L246 618H206L200 430L194 618H154Z',c)+slv(c,34,ARM)+P(BOD,c)+E(200,344,34,52,b);
+add('dress',{
+ dautay:['Váy dâu tây',dress('a','bong','dau','no',1)],cherry:['Váy quả anh đào',dress('ngan','coc','cherry','co',1)],chanh:['Váy quả chanh',dress('a','khong','chanh','dai',0)],
+ chambi:['Váy chấm bi',dress('a','coc','cham','nolon',0)],traitim:['Váy trái tim',dress('ngan','bong','tim','vang',1)],buom:['Váy bươm bướm',dress('phong','xoe','buom','no',1)],
+ meo:['Váy mèo con',dress('a','dai','meo','co',0)],amnhac:['Váy nốt nhạc',dress('ngan','coc','nhac','dai',0)],tuyet:['Váy bông tuyết',dress('dai','dai','tuyet','ren',1)],
+ tapde:['Váy tạp dề',dress('a','bong','','tapde',1)],nut:['Váy cúc áo',dress('om','coc','','nut',0)],lienhoan:['Váy dự tiệc',dress('phong','treo','sao','vang',1)],
+ vuonhoa:['Váy vườn hoa',dress('dai','xoe','hoa','nolon',1)],omhoa:['Váy ôm hoa',dress('om','bong','hoa','dai',0)],dahoi:['Váy dạ hội',dress('phong','khong','tim','nolon',0)],
+ hocsinh:['Váy học sinh',c=>dress('ngan','coc','','co',0)(c)+[0,1,2,3,4].map(i=>L(`M${176+i*12} 364L${138+i*31} 464`,dk(c,.25),4)).join('')+P('M200 286L190 318 200 330 210 318Z','#d92525')],
+ codau:['Váy cô dâu',c=>dress('phong','bong','',"no",1)(W_)+both(L('M150 420Q110 500 90 610','#eadfe6',4))+[[130,520],[200,470],[270,520],[160,600],[240,600]].map(p=>flower(...p,9,c)).join('')],
+ bale:['Váy ba lê',c=>[2,1,0].map(i=>E(200,368+i*8,116-i*10,24,lt(c,.25+i*.2))).join('')+P(BOD,c)+L('M166 354Q200 366 234 354',W_,7)+heart(200,306,1.2,W_)],
+ yem:['Áo yếm',c=>P('M166 352Q200 364 234 352Q262 470 268 610Q200 630 132 610Q138 470 166 352Z','#3a2a3a')+P('M200 262L240 330Q236 366 200 392Q164 366 160 330Z',c)+L('M200 264L176 238M200 264L224 238',c,6)+flower(200,326,10,Y_,W_)+L('M164 356Q200 370 236 356','#3fb56a',12)+L('M222 362Q238 440 230 510','#3fb56a',9)],
+ aotet:['Áo dài Tết',c=>CAT.dress.list.aodai(c)+[[186,340],[214,370],[196,460],[222,500]].map(p=>flower(...p,8,'#ffe08a','#d92525')).join('')],
+ hanbok:['Váy Hàn Quốc',c=>P('M162 316Q200 326 238 316Q316 440 322 622Q200 650 78 622Q84 440 162 316Z',c)+P('M238 316Q316 440 322 622Q296 632 262 637Q266 440 218 320Z',dk(c,.12))+slv(lt(c,.65),40,ARM)+P('M158 270Q200 284 242 270L240 326Q200 336 160 326Z',lt(c,.65))+P('M182 268L200 300 218 268 226 272 204 318 176 272Z',W_)+L('M204 312Q192 360 196 420M206 312Q222 350 218 400','#d92525',8)],
+ kimono:['Áo ki mô nô',c=>P('M160 340L148 620Q200 632 252 620L240 340Z',c)+both(P('M164 274L108 330 118 420 160 410 166 330Z',c)+flower(134,390,9,W_))+P(BOD,c)+P('M178 270L202 316 226 270 214 268 202 292 190 268Z',W_)+P('M160 330H240V372H160Z','#d92525')+L('M160 351H240',Y_,6)+[[180,440],[222,480],[176,540],[226,580]].map(p=>flower(...p,11,W_)).join('')],
+ ong:['Bé ong vàng',c=>P('M160 342Q124 400 142 462Q200 492 258 462Q276 400 240 342Z','#ffc21a')+L('M142 384Q200 402 258 384M138 424Q200 444 262 424',K_,17)+P(BOD,'#ffc21a')+L('M164 316Q200 330 236 316',K_,15)+slv(K_,26,ARM)],
+ berrysuit:['Bé dâu tây',c=>P('M158 326Q96 346 118 430Q144 500 200 516Q256 500 282 430Q304 346 242 326Z','#e2262e')+[[150,380],[200,370],[250,382],[170,424],[228,424],[200,466]].map(p=>E(p[0],p[1],4,7,'#ffe08a')).join('')+P('M150 330L170 300 186 326 200 296 214 326 230 300 250 330Q200 352 150 330Z',G_)+P(BOD,G_)],
+ khunglong:['Bé khủng long',c=>both('')+P('M240 420Q320 460 330 560Q280 540 236 500Z',c)+SUIT(c,lt(c,.6))+[[262,440],[290,474],[312,512]].map(p=>P(`M${p[0]} ${p[1]}l22-8-8 26Z`,Y_)).join('')],
+ tho:['Bé thỏ',c=>SUIT(lt(c,.7),W_)+C(244,430,17,W_)+heart(200,316,1.1,c)],
+ sieunhan:['Siêu nhân',c=>P('M163 340Q200 356 237 340L244 616H206L200 430L194 616H156Z','#3f5fc4')+slv('#3f5fc4',30,ARM)+P(BOD,'#3f5fc4')+P('M162 352Q200 366 238 352L244 392L204 424H196L156 392Z',c)+L('M163 354Q200 368 237 354',Y_,10)+P('M200 344L170 306 182 288H218L230 306Z',Y_)+star(200,312,14,c)],
+ bacsi:['Bác sĩ',c=>P('M160 340H240V500H160Z',lt(c,.5))+P('M168 500H196V616H164ZM204 500H232L236 616H204Z',lt(c,.3))+slv(W_,36,ARM)+both(P('M156 268L186 264L192 510H142Q148 400 156 268Z',W_)+L('M191 330V508','#d9dfe8',3))+P('M210 400h20v24h-20Z','#eef2f7')+L('M216 412h8M220 408v8','#d92525',4)+L('M178 272Q170 330 194 344M222 272Q230 320 206 344','#55606f',5)+C(200,350,9,'#8d94a3')],
+ daubep:['Đầu bếp',c=>P('M162 340H238L244 616H206L200 440L194 616H156Z','#55606f')+slv(W_,36,ARM)+P('M154 268Q200 282 246 268L242 392Q200 404 158 392Z',W_)+both([300,326,352].map(y=>C(184,y,4.5,K_)).join(''))+P('M172 270Q200 300 228 270L220 262H180Z',c)+P('M160 372H240L246 500Q200 512 154 500Z',lt(c,.75))],
+ phihanhgia:['Phi hành gia',c=>P('M156 336H244L254 622H206L200 440L194 622H146Z','#eef2f7')+slv('#eef2f7',44,ARM)+both(L('M126 366l-14-6',c,10)+L('M150 560h40',c,10))+P('M150 266Q200 256 250 266L248 372Q200 384 152 372Z','#eef2f7')+P('M172 300H228V346H172Z','#55606f')+C(186,316,6,'#d92525')+C(204,316,6,Y_)+C(220,316,5,'#3fb56a')+P('M178 330h42v8h-42Z','#8fd6f2')+E(200,262,54,13,c)],
+ linhcuuhoa:['Lính cứu hỏa',c=>P('M158 336H242L250 616H206L200 440L194 616H150Z','#d92525')+slv('#d92525',38,ARM)+P('M152 268Q200 280 248 268L246 392Q200 402 154 392Z','#d92525')+L('M156 346Q200 358 244 346M152 566H192M208 566H248','#ffe14d',12)+L('M200 276V392','#8c1717',4)+both(L('M128 356l-16-5','#ffe14d',9))],
+ cuopbien:['Cướp biển',c=>P('M163 400Q200 412 237 400L246 520H206L200 440L194 520H154Z','#2f2f3a')+slv(W_,34,ARM)+P('M156 270Q200 284 244 270L240 404Q200 412 160 404Z',W_)+[296,322,348,374].map(y=>L(`M164 ${y}Q200 ${y+9} 236 ${y}`,'#d92525',9)).join('')+both(P('M156 268L182 270 178 410 150 420Z',c))+L('M160 384Q200 396 240 384','#8a5230',11)+P('M192 380h18v18h-18Z',Y_)],
+ nangtien:['Nàng tiên hoa',c=>[-60,-36,-12,12,36,60].map((a,i)=>`<g transform="rotate(${-a} 200 350)">${P('M182 350Q160 430 200 502Q240 430 218 350Z',i%2?c:lt(c,.3))}</g>`).join('')+P(BOD,G_)+flower(200,352,13,W_)+both(P('M162 280Q132 270 120 296Q146 312 166 300Z',lt(c,.3)))],
+ phuthuy:['Phù thủy nhí',c=>P('M165 350Q200 360 235 350Q276 470 292 580L270 604 250 582 228 610 204 586 180 610 156 584 134 604 108 580Q124 470 165 350Z','#3a2a55')+P(BOD,'#3a2a55')+slv('#3a2a55',34,ARM)+L('M165 354Q200 366 235 354',c,12)+P('M190 348h20v18h-20Z',Y_)+[[160,450],[220,430],[190,520],[250,530]].map(p=>star(...p,8,Y_)).join('')],
+ noel:['Váy Giáng sinh',c=>dress('ngan','dai','','dai',0)('#d92525')+L('M110 458Q200 490 290 458M166 276Q200 292 234 276',W_,18)+both(L('M120 386l-8 14',W_,18))+P('M190 346h20v18h-20Z',Y_)],
+ capybara:['Pijama gấu',c=>SUIT(c,lt(c,.4))+C(200,336,17,lt(c,.8))+C(192,330,3,K_)+C(208,330,3,K_)+E(200,342,5,4,K_)],
+ daquang:['Váy lấp lánh',c=>dress('dai','khong','','vang',0)(c)+[[170,300],[226,310],[196,330],[160,420],[210,400],[240,460],[180,470],[214,520],[150,540],[256,560],[196,580]].map((p,i)=>star(...p,i%3?5:9,W_)).join('')],
+});
+const topB=(sl,x)=>c=>SL[sl]?SL[sl](c)+P('M156 270Q176 280 184 272Q200 290 216 272Q224 280 244 270L240 384Q200 394 160 384Z',c)+P('M240 384L244 270L228 276Q232 340 222 388Z',dk(c,.12))+x(c):'';
+const four=[[176,312],[222,318],[186,352],[218,364],[200,334]];
+add('top',{
+ sao:['Áo ngôi sao',topB('coc',c=>star(200,332,24,'#ffe08a'))],meo:['Áo mèo',topB('coc',c=>kitty(200,332,2.4,W_)+L('M176 336h-10M224 336h10',W_,3))],dau:['Áo dâu tây',topB('bong',c=>four.map(p=>berry(...p,.9)).join(''))],
+ cauvong:['Áo cầu vồng',topB('coc',c=>['#d92525','#ff8a3d','#ffe14d','#3fb56a','#2f9bd6'].map((k,i)=>L(`M${172+i*6} 350A${28-i*6} ${28-i*6} 0 0 1 ${228-i*6} 350`,k,6)).join(''))],buom:['Áo bươm bướm',topB('bong',c=>bfly(200,332,2.2,lt(c,.6)))],
+ bi:['Áo chấm bi',topB('coc',c=>four.map(p=>C(...p,7,W_)).join(''))],hoa:['Áo hoa nhí',topB('xoe',c=>four.map(p=>flower(...p,7,W_)).join(''))],badday:['Áo hai dây',c=>both(L('M174 300L180 270',c,8))+P('M162 300Q200 316 238 300L236 380Q200 390 164 380Z',c)+L('M164 302Q200 318 236 302',W_,6)],
+ somi:['Áo sơ mi',topB('dai',c=>both(P('M200 278L176 262 164 282 184 300Z',W_))+[304,326,348,370].map(y=>C(200,y,4,W_)).join(''))],hoodie:['Áo có mũ',c=>P('M146 262Q200 300 254 262Q262 236 236 236H164Q138 236 146 262Z',dk(c,.15))+slv(c,38,ARM)+P('M152 270Q200 292 248 270L246 392Q200 402 154 392Z',c)+P('M172 346H228L236 384H164Z',dk(c,.12))+both(L('M188 286V318',W_,4))],
+ mua:['Áo mưa',c=>slv(c,42,ARM)+P('M152 266Q200 280 248 266L268 440Q200 458 132 440Z',c)+L('M200 276V448',dk(c,.2),4)+[310,350,390].map(y=>C(210,y,5,W_)).join('')],bom:['Áo phao',c=>slv(c,44,ARM)+P('M150 266Q200 256 250 266L250 390Q200 402 150 390Z',c)+[296,326,356].map(y=>L(`M152 ${y}Q200 ${y+9} 248 ${y}`,dk(c,.18),4)).join('')+L('M200 264V394',W_,5)],
+ thuythu:['Áo thủy thủ',topB('coc',c=>'').valueOf()&&(c=>SL.coc(W_)+P('M156 270Q176 280 184 272Q200 290 216 272Q224 280 244 270L240 384Q200 394 160 384Z',W_)+both(P('M200 312L180 266 152 272 160 304Z',c))+bow(200,318,.55,'#d92525')+L('M161 376Q200 386 239 376',c,7))],
+ bongda:['Áo bóng đá',topB('coc',c=>`<text x="200" y="356" font-size="56" font-weight="800" text-anchor="middle" fill="#fff">7</text>`)],
+});
+const PANT='M163 352Q200 362 237 352L242 614H208L200 430L192 614H158Z',MINI='M163 352Q200 362 237 352L280 454Q200 478 120 454Z';
+const MP=[[150,434],[182,398],[218,404],[250,436],[200,444]],PP=[[176,400],[224,410],[176,460],[226,476],[178,520],[222,540],[180,580],[224,596]];
+add('bot',{
+ hoa:['Chân váy hoa',c=>P(MINI,c)+MP.map(p=>flower(...p,8,W_)).join('')],dau:['Chân váy dâu tây',c=>P(MINI,c)+MP.map(p=>berry(...p,1)).join('')+L('M122 454Q200 478 278 454',W_,8)],caro:['Chân váy ca rô',c=>P(MINI,c)+[0,1,2,3,4].map(i=>L(`M${174+i*13} 360L${142+i*29} 460`,lt(c,.6),5)).join('')+[388,422].map((y,i)=>L(`M${148-i*14} ${y}Q200 ${y+12} ${252+i*14} ${y}`,lt(c,.6),5)).join('')],
+ dai:['Chân váy dài',c=>P('M163 352Q200 362 237 352Q272 470 282 600Q200 626 118 600Q128 470 163 352Z',c)+L('M150 470Q200 490 250 470M136 536Q200 560 264 536',lt(c,.5),7)],cauvong:['Chân váy cầu vồng',c=>['#d92525','#ff8a3d','#ffe14d','#3fb56a','#2f9bd6'].map((k,i)=>{const y=354+i*21,w=37+i*9;return P(`M${200-w} ${y}Q200 ${y+12} ${200+w} ${y}L${209+w} ${y+22}Q200 ${y+36} ${191-w} ${y+22}Z`,k)}).reverse().join('')],
+ hoaquan:['Quần hoa',c=>P(PANT,c)+PP.map(p=>flower(...p,6,W_)).join('')],tim:['Quần trái tim',c=>P(PANT,c)+PP.map(p=>heart(...p,.8,W_)).join('')],soc:['Quần kẻ sọc',c=>P(PANT,W_)+both(L('M168 358L164 612M182 362L180 612',c,7))+L('M163 356Q200 366 237 356',c,9)],
+ ongloe:['Quần ống loe',c=>P('M163 352Q200 362 237 352L236 500L268 618H210L200 430L190 618H132L164 500Z',c)+both(L('M150 580Q168 590 186 582',lt(c,.5),6))],yemq:['Quần yếm',c=>P('M160 350Q200 360 240 350L248 612H206L200 440L194 612H152Z',c)+P('M172 300H228L236 356H164Z',c)+both(L('M178 304L170 268',c,9)+C(178,306,5,Y_))+P('M184 316H216V340H184Z',dk(c,.15))],
+ lung:['Quần lửng',c=>P('M163 352Q200 362 237 352L246 530H206L200 430L194 530H154Z',c)+both(L('M156 524H192',lt(c,.5),9))],theothao:['Quần thể thao',c=>P(PANT,c)+both(L('M166 366L162 610',W_,7))],
+});
+const S2=(f)=>c=>both(f(c));
+const FLAT='M150 640Q150 618 168 622Q184 632 196 622Q202 650 194 656H156Q148 652 150 640Z',BOOT='M160 566H194V642Q194 656 186 656H152Q142 652 148 638Q160 626 160 610Z';
+add('shoe',{
+ no:['Giày nơ',S2(c=>P(FLAT,c)+bow(174,628,.42,W_))],tim:['Giày trái tim',S2(c=>P(FLAT,c)+heart(172,636,.8,W_))],bale:['Giày ba lê',S2(c=>P(FLAT,c)+L('M164 618L192 580M190 618L162 580',c,5)+L('M160 578H194',c,6))],
+ bot:['Bốt da',S2(c=>P(BOOT,c)+L('M150 654H190',K_,6)+[580,594,608].map(y=>L(`M168 ${y}h18`,W_,4)).join(''))],long:['Bốt lông',S2(c=>P(BOOT,c)+L('M160 572H194',W_,18)+C(177,602,6,W_))],tho:['Dép thỏ bông',S2(c=>E(172,642,26,15,lt(c,.6))+E(164,622,6,14,lt(c,.6))+E(180,622,6,14,lt(c,.6))+C(166,640,2.5,K_)+C(180,640,2.5,K_)+C(173,646,3,c))],
+ meo:['Dép mèo',S2(c=>E(172,642,26,14,c)+P('M156 634l2-16 12 9ZM188 634l-2-16-12 9Z',c)+C(165,642,2.5,K_)+C(180,642,2.5,K_))],le:['Dép lê',S2(c=>L('M152 654H192',lt(c,.4),9)+P('M156 650Q172 616 192 648Z',c))],hoa:['Ủng hoa',S2(c=>P(BOOT,c)+flower(176,592,7,W_)+flower(174,626,6,W_))],
+ dabong:['Giày đá bóng',S2(c=>P('M146 638Q156 620 160 604H194V642Q192 652 184 652H152Q142 650 146 638Z',c)+[154,168,182].map(x=>P(`M${x} 652h7v7h-7Z`,K_)).join('')+L('M158 632l12-10M168 640l12-10',W_,5))],guoc:['Guốc gỗ',S2(c=>P('M148 646H194L190 658H180L178 652H164L162 658H152Z','#a8622d')+P('M154 646Q172 618 190 646Z',c))],tatcao:['Tất dài',S2(c=>P('M162 500H196V640H162Z',W_)+[514,534].map(y=>L(`M163 ${y}H195`,c,7)).join('')+P(FLAT,c))],
+});
+const HB=(c,l=330)=>P(`M110 170Q96 70 200 70Q304 70 290 170L304 ${l}Q270 ${l+16} 242 ${l-4}H158Q130 ${l+16} 96 ${l}Z`,dk(c,.15));
+add('hair',{
+ ratdai:['Tóc rất dài',c=>[HB(c,470),bang(c)]],song:['Tóc gợn sóng',c=>[P('M110 170Q96 70 200 70Q304 70 290 170Q318 200 298 236Q324 268 300 304Q318 336 288 360H236V230H164V360H112Q82 336 100 304Q76 268 102 236Q82 200 110 170Z',dk(c,.15)),bang(c)]],
+ duoingua:['Tóc đuôi ngựa',c=>[P('M270 100Q340 90 336 190Q334 270 300 320Q286 260 280 200Z',c)+C(276,108,13,'#e8396b')+P('M112 180Q100 80 200 78Q300 80 288 180Z',dk(c,.15)),bang(c)]],haibui:['Tóc hai búi',c=>[both(C(128,84,34,c)+L('M112 78Q126 64 142 74',lt(c,.25),5))+P('M112 180Q100 80 200 78Q300 80 288 180Q292 214 268 224H132Q108 214 112 180Z',dk(c,.15)),bang(c)]],
+ haitet:['Hai bím tết',c=>['',bang(c)+both([216,242,268,294,318].map((y,i)=>E(116-i,y,19-i*1.5,16,i%2?dk(c,.12):c)).join('')+C(112,336,8,'#e8396b')+P('M103 340h18l5 22h-28Z',c))]],bob:['Tóc bum bê',c=>[P('M106 176Q92 70 200 70Q308 70 294 176L300 250Q250 262 200 252Q150 262 100 250Z',dk(c,.12)),P('M113 178Q100 76 200 76Q300 76 287 178L280 150H120Z',c)+L('M146 108Q196 88 250 104',lt(c,.25),7)]],
+ lech:['Tóc rẽ ngôi',c=>[HB(c,300),P('M112 190Q98 74 200 72Q302 74 288 190Q290 120 176 92Q168 140 118 152Z',c)+L('M190 92Q250 96 276 130',lt(c,.25),6)]],phong:['Tóc bồng bềnh',c=>[[[110,130],[92,176],[96,226],[290,130],[308,176],[304,226],[150,78],[200,62],[250,78]].map(p=>C(...p,42,dk(c,.12))).join(''),bang(c)]],
+ mai:['Tóc mái bằng dài',c=>[HB(c,390),P('M113 184Q100 76 200 76Q300 76 287 184Q284 158 276 150H124Q116 158 113 184Z',c)+L('M146 112Q196 90 246 106',lt(c,.25),7)]],nuatren:['Tóc nửa đầu',c=>[HB(c)+C(200,66,28,c),bang(c)+L('M176 84H224','#e8396b',8)]],
+ haimau:['Tóc hai màu',c=>[HB(c,400)+P('M98 300L96 400Q130 416 158 396V300ZM242 300V396Q270 416 304 400L302 300Z','#ff9fc0'),bang(c)]],ngoisao:['Tóc búi sao',c=>[both(star(128,84,42,c))+P('M112 180Q100 80 200 78Q300 80 288 180Q292 214 268 224H132Q108 214 112 180Z',dk(c,.15)),bang(c)]],
+});
+const band=(c)=>L('M116 142Q124 76 200 74Q276 76 284 142',c,10);
+add('head',{
+ taitho:['Tai thỏ',c=>band(c)+both(E(160,38,16,50,c,'transform="rotate(-10 160 38)"')+E(160,42,8,34,'#ffd3cf','transform="rotate(-10 160 42)"'))],taigau:['Tai gấu',c=>band(c)+both(C(134,76,27,c)+C(134,76,14,lt(c,.5)))],kylan:['Sừng kỳ lân',c=>band(c)+P('M182 80L200-4 218 80Z',Y_)+L('M187 58L212 48M192 34L208 28','#e09a00',5)+flower(160,82,12,c)+flower(240,82,12,c)+flower(200,82,13,W_)],
+ vuongnho:['Vương miện nhỏ',c=>P('M156 84L150 44L178 64L200 30L222 64L250 44L244 84Q200 72 156 84Z','#dfe6ee')+C(200,60,8,c)+C(172,70,5,c)+C(228,70,5,c)],sinhnhat:['Mũ sinh nhật',c=>P('M158 88L200 -4 242 88Q200 104 158 88Z',c)+[[190,40],[208,62],[178,76],[222,84]].map(p=>C(...p,6,W_)).join('')+C(200,-4,12,Y_)],daubep:['Mũ đầu bếp',c=>C(160,56,32,W_)+C(240,56,32,W_)+C(200,40,40,W_)+P('M150 60H250V112Q200 100 150 112Z',W_)+L('M152 104Q200 92 248 104','#dfe6ee',5)],
+ phuthuy:['Mũ phù thủy',c=>E(200,108,124,20,'#3a2a55')+P('M142 104Q176 60 214 -6Q222 60 258 104Q200 120 142 104Z','#3a2a55')+L('M146 98Q200 112 254 98',c,13)+P('M190 92h20v18h-20Z',Y_)],noel:['Mũ Nô en',c=>P('M118 120Q130 20 250 34Q306 60 302 120Q270 90 262 120Z','#d92525')+L('M118 122Q200 96 282 122',W_,26)+C(302,128,17,W_)],cuopbien:['Mũ cướp biển',c=>P('M96 116Q120 30 200 34Q280 30 304 116Q200 76 96 116Z','#2f2f3a')+L('M100 112Q200 74 300 112',Y_,6)+C(200,62,14,W_)+C(195,60,3,K_)+C(205,60,3,K_)],
+ luoitrai:['Mũ lưỡi trai',c=>P('M118 124Q120 42 200 42Q280 42 282 124Q200 100 118 124Z',c)+P('M112 122Q200 92 262 116Q220 146 120 142Z',dk(c,.2))+star(204,80,15,W_)],bere:['Mũ nồi',c=>P('M112 112Q92 50 196 42Q306 40 292 104Q200 88 112 112Z',c)+L('M200 44V30',dk(c,.2),7)],lua:['Mũ cứu hỏa',c=>P('M124 112Q126 30 200 28Q274 30 276 112Z','#d92525')+E(200,114,112,17,'#b01717')+P('M200 44L226 56 222 86 200 98 178 86 174 56Z',Y_)],
+ phihanh:['Mũ phi hành gia',c=>`<circle cx="200" cy="164" r="112" fill="#c9efff" fill-opacity=".28" stroke="#eef2f7" stroke-width="16"/>`+L('M130 110Q150 80 184 72',W_,8)+C(306,166,12,c)+C(94,166,12,c)],hoalon:['Hoa cài tóc',c=>flower(264,104,20,c)+P('M288 116q26 0 28 22q-24 0-28-22Z',G_)],kep:['Kẹp tóc sao',c=>star(256,112,15,Y_)+star(276,134,11,c)+star(236,98,9,W_)],
+ dau:['Mũ dâu tây',c=>P('M114 128Q116 38 200 36Q284 38 286 128Q200 96 114 128Z','#e2262e')+[[150,90],[180,72],[220,72],[250,90],[200,94]].map(p=>E(...p,3.5,6,'#ffe08a')).join('')+P('M160 46L200 24 240 46 220 58 200 48 180 58Z',G_)+L('M200 30V14',G_,7)],ech:['Mũ ếch',c=>P('M114 128Q116 46 200 46Q284 46 286 128Q200 96 114 128Z','#6cc04a')+both(C(150,48,24,'#6cc04a')+C(150,46,13,W_)+C(151,47,6,K_))+L('M176 88Q200 102 224 88',K_,4)],rong:['Mũ khủng long',c=>P('M112 132Q114 42 200 42Q286 42 288 132Q200 96 112 132Z',c)+[150,176,200,224,250].map((x,i)=>P(`M${x-13} ${[60,48,44,48,60][i]}L${x} ${[30,16,10,16,30][i]}L${x+13} ${[60,48,44,48,60][i]}Z`,Y_)).join('')],
+ khan:['Khăn voan',c=>both(P('M140 88Q104 120 66 420Q100 414 124 396Q104 250 122 140Z',W_,'opacity=".75"'))+[140,170,200,230,260].map((x,i)=>flower(x,[96,82,76,82,96][i],10,i%2?W_:c)).join('')],tainghe:['Tai nghe',c=>L('M112 176Q104 62 200 60Q296 62 288 176',c,11)+both(E(110,180,17,25,c)+E(114,180,9,17,dk(c,.25)))],
+});
+const cat2=(k,n,o)=>{CAT[k]={n,box:'0 0 400 680',list:{}};add(k,o)};
+const gl=(shape,c)=>both(shape(168))+L('M190 180Q200 174 210 180',c,6)+both(L('M140 180L122 174',c,5));
+cat2('face','Kính và mặt',{
+ kinhtron:['Kính tròn',c=>gl(x=>`<circle cx="${x}" cy="184" r="24" fill="#c9efff" fill-opacity=".3" stroke="${c}" stroke-width="6"/>`,c)],kinhtim:['Kính trái tim',c=>gl(x=>heart(x,185,2.3,c)+heart(x,185,1.6,lt(c,.4)),c)],kinhram:['Kính râm',c=>gl(x=>P(`M${x-26} 166H${x+22}Q${x+24} 206 ${x-2} 206Q${x-26} 204 ${x-26} 166Z`,'#2f2f3a')+L(`M${x-14} 176l10 14`,W_,4)+L(`M${x-26} 166H${x+22}`,c,6),c)],
+ kinhsao:['Kính ngôi sao',c=>gl(x=>star(x,185,29,c)+star(x,185,18,'#fff2a8'),c)],kinhhoa:['Kính bông hoa',c=>gl(x=>flower(x,185,17,c,'#c9efff'),c)],matnabuom:['Mặt nạ bướm',c=>both(P('M200 176Q180 140 128 150Q112 186 140 212Q176 220 200 196ZM150 184a18 16 0 1 0 36 0a18 16 0 1 0-36 0Z',c,'fill-rule="evenodd"')+star(136,164,7,Y_))],
+ rauMeo:['Râu mèo',c=>both(L('M142 206L112 200M142 214L112 216',K_,3.5))+P('M192 196h16l-8 9Z','#ff6f91')],mahong:['Má hồng tim',c=>both(heart(146,210,1.3,c))],sticksao:['Sao dán má',c=>both(star(142,206,8,Y_)+star(158,220,5,c)+star(128,194,5,c))],cauvong:['Cầu vồng má',c=>both(['#d92525','#ffe14d','#3fb56a','#2f9bd6'].map((k,i)=>L(`M${132+i*4} 216A${14-i*4} ${14-i*4} 0 0 1 ${160-i*4} 216`,k,4)).join(''))],
+ hoama:['Hoa vẽ má',c=>both(flower(143,208,8,c))],munchu:['Mũi chú hề',c=>C(200,200,13,'#d92525')+C(196,196,4,W_)],
+});
+cat2('neck','Vòng cổ',{
+ ngoc:['Vòng ngọc trai',c=>[[168,276],[178,286],[189,293],[200,296],[211,293],[222,286],[232,276]].map(p=>C(...p,6.5,W_)+C(p[0]-1.5,p[1]-1.5,2,'#dfe6ee')).join('')],tim:['Dây chuyền tim',c=>L('M172 270Q200 312 228 270',Y_,3.5)+heart(200,304,1.2,c)],sao:['Dây chuyền sao',c=>L('M172 270Q200 312 228 270',Y_,3.5)+star(200,304,12,c)],
+ khan:['Khăn len',c=>P('M160 256Q200 286 240 256Q250 282 236 292Q200 308 164 292Q150 282 160 256Z',c)+P('M214 288L240 286L246 366L222 370Z',c)+L('M218 320l26-3M220 344l26-3',W_,6)],no:['Nơ cổ',c=>bow(200,276,.8,c)],kerchief:['Khăn quàng vai',c=>P('M154 264Q200 292 246 264L204 330Z',c)+[[184,286],[214,286],[202,306]].map(p=>C(...p,4,W_)).join('')],
+ hat:['Vòng hạt màu',c=>['#d92525','#ff8a3d','#ffe14d','#3fb56a','#2f9bd6','#9a5bc9','#ff9fc0'].map((k,i)=>C(166+i*11.3,[272,284,292,295,292,284,272][i],7.5,k)).join('')],hoa:['Vòng hoa cổ',c=>[[160,276],[174,292],[191,302],[209,302],[226,292],[240,276]].map((p,i)=>flower(...p,8,i%2?W_:c)).join('')],huychuong:['Huy chương',c=>both(L('M176 268L200 316',c,8))+C(200,326,17,Y_)+star(200,326,10,W_)],
+ cavat:['Cà vạt',c=>P('M190 268H210L206 284 216 340 200 358 184 340 194 284Z',c)+L('M188 316L210 304M187 336L213 320',W_,4)],
+});
+const wg=(d,f,x='')=>both0(`<g transform="translate(-200 0)">${P(d,f)}${x}</g>`).replace(/^/,'<g transform="translate(200 0)">')+'</g>';
+cat2('wing','Cánh và áo choàng',{
+ tien:['Cánh tiên',c=>wg('M190 310Q100 200 36 236Q30 320 150 344Q60 372 78 440Q140 450 194 360Z',lt(c,.5),L('M180 316Q110 256 60 252M176 356Q120 390 96 420',W_,4))],buom:['Cánh bướm',c=>wg('M190 310Q110 180 34 214Q20 320 140 344Q56 380 84 462Q160 460 194 360Z',c,C(76,262,17,Y_)+C(112,300,9,W_)+C(112,410,12,Y_))],thienthan:['Cánh thiên thần',c=>wg('M190 300Q120 220 40 226Q36 262 62 276Q48 300 78 312Q70 338 106 340Q110 362 190 346Z',W_,L('M66 276Q110 284 150 300M82 312Q120 314 156 320','#dfe6ee',4))],
+ doi:['Cánh dơi',c=>wg('M190 300Q130 220 36 230Q60 270 50 320Q80 306 96 340Q120 318 140 356Q160 332 192 350Z','#3a2a55')],rong:['Cánh rồng',c=>wg('M190 300Q140 200 40 200Q66 250 46 310Q80 296 90 340Q120 316 134 362Q160 336 192 352Z',c,L('M184 300Q120 240 52 212M180 316Q130 300 90 336',dk(c,.25),5))],
+ choang:['Áo choàng',c=>P('M152 268Q200 252 248 268Q320 440 336 600Q200 640 64 600Q80 440 152 268Z',c)+P('M248 268Q320 440 336 600Q310 610 284 616Q276 440 232 262Z',dk(c,.15))],choangsao:['Áo choàng sao',c=>P('M152 268Q200 252 248 268Q320 440 336 600Q200 640 64 600Q80 440 152 268Z',dk(c,.35))+[[104,480],[300,470],[92,560],[312,560],[120,400],[284,390]].map(p=>star(...p,11,Y_)).join('')],
+ balo:['Ba lô',c=>P('M132 284H268V410Q200 424 132 410Z',c)+both(P('M118 330h22v60h-22Z',dk(c,.15)))],ong:['Cánh ong',c=>wg('M190 320Q100 220 60 270Q60 330 190 340Z','#dff4ff',L('M176 324Q120 280 84 282','#a9dcf7',4))],
+});
+const eyes=(x,y,d)=>C(x-d,y,4,K_)+C(x+d,y,4,K_)+C(x-d+1.2,y-1.4,1.4,W_)+C(x+d+1.2,y-1.4,1.4,W_);
+cat2('pet','Thú cưng',{
+ meo:['Mèo con',c=>L('M108 640Q136 640 130 604',c,10)+E(82,632,28,24,c)+P('M50 588L52 554 74 570H92L112 554 116 588Q112 616 83 616 54 616 50 588Z',c)+eyes(83,590,14)+P('M79 598h8l-4 5Z','#ff6f91')+E(82,638,14,14,lt(c,.6))],cho:['Cún con',c=>L('M108 636Q126 624 122 606',c,10)+E(82,632,28,24,c)+E(83,588,32,28,c)+E(52,592,11,21,dk(c,.3))+E(114,592,11,21,dk(c,.3))+E(83,600,13,10,lt(c,.7))+eyes(83,584,13)+E(83,596,5,4,K_)+P('M78 606h10q0 12-5 12t-5-12Z','#ff6f91')],
+ tho:['Thỏ trắng',c=>E(82,634,26,22,W_)+E(70,548,9,28,W_)+E(96,548,9,28,W_)+E(70,550,4,20,lt(c,.4))+E(96,550,4,20,lt(c,.4))+C(83,592,28,W_)+eyes(83,588,12)+C(83,598,3.5,c)+C(62,600,5,lt(c,.4))+C(104,600,5,lt(c,.4))],kylan:['Kỳ lân nhỏ',c=>L('M118 616Q142 620 136 646',c,12)+P('M60 610H118V652H104V632H76V652H60Z',W_)+E(88,612,32,20,W_)+E(60,580,24,22,W_)+E(44,590,14,11,'#ffe3dd')+P('M56 560L62 526 72 558Z',Y_)+P('M70 558Q98 566 92 606Q80 596 76 580Z',c)+C(56,578,4,K_)],
+ vit:['Vịt vàng',c=>E(88,632,34,24,'#ffe14d')+C(70,594,25,'#ffe14d')+P('M50 594L26 600 50 608Z','#ff8a3d')+C(64,588,4,K_)+P('M86 624Q110 612 116 634Q100 646 86 624Z','#e9b800')],chimcanhcut:['Chim cánh cụt',c=>E(83,606,33,48,'#2f2f3a')+E(83,616,22,36,W_)+both('')+eyes(83,584,10)+P('M76 590h14l-7 10Z','#ff8a3d')+E(70,654,10,5,'#ff8a3d')+E(96,654,10,5,'#ff8a3d')+L('M62 572Q83 552 104 572',c,8)],
+ rua:['Rùa con',c=>E(48,622,17,14,'#8fcf6a')+C(43,618,3.5,K_)+P('M58 644Q58 594 94 594Q130 594 130 644Z',c)+L('M78 640V612M96 640V600M114 640V612',dk(c,.25),4)+E(70,648,10,8,'#8fcf6a')+E(118,648,10,8,'#8fcf6a')],gaumeo:['Gấu trúc',c=>both('')+C(60,564,11,K_)+C(106,564,11,K_)+E(83,632,30,24,W_)+L('M58 624V646M108 624V646',K_,15)+E(83,590,34,29,W_)+E(70,590,10,11,K_)+E(96,590,10,11,K_)+C(71,589,3,W_)+C(95,589,3,W_)+E(83,602,5,4,K_)],
+ khunglong:['Khủng long con',c=>P('M104 640Q150 640 146 600Q126 616 108 604Z',c)+E(88,626,28,30,c)+E(70,582,32,25,c)+E(90,632,15,20,lt(c,.6))+C(62,576,4.5,K_)+C(63,574,1.5,W_)+L('M46 592Q58 598 70 594',K_,3)+[[86,556],[104,570],[114,594]].map(p=>P(`M${p[0]} ${p[1]}l16-6-4 18Z`,Y_)).join('')],
+ buom:['Bướm bay',c=>bfly(74,250,2.6,c)+bfly(330,210,1.8,lt(c,.3))],heo:['Heo con',c=>E(84,626,38,28,'#ffb7c8')+P('M58 588l-6-22 24 8ZM106 588l6-22-24 8Z','#ff9fb5')+E(82,596,30,26,'#ffb7c8')+E(82,604,13,9,'#ff8aa6')+C(78,604,2.5,K_)+C(87,604,2.5,K_)+eyes(82,588,14)+P('M62 646h12v12h-12ZM96 646h12v12h-12Z','#ff9fb5')],
+ cao:['Cáo nhỏ',c=>P('M104 640Q160 640 146 582Q120 596 100 620Z','#ff8a3d')+P('M150 604Q152 588 146 582Q136 588 130 596Z',W_)+E(82,632,25,24,'#ff8a3d')+P('M48 584L46 548 70 566H96L120 548 118 584Q104 616 83 618 62 616 48 584Z','#ff8a3d')+P('M50 588Q70 590 83 616 96 590 116 588 104 616 83 618 62 616 50 588Z',W_)+eyes(83,586,15)+C(83,612,4,K_)],
+});
+add('hand',{
+ o:['Cái ô',c=>L('M288 420V230Q288 226 288 224',K_,5)+P('M208 236Q214 158 288 154Q362 158 368 236Q354 222 341 236Q328 222 315 236Q302 222 288 236Q274 222 261 236Q248 222 235 236Q222 222 208 236Z',c)+P('M261 236Q262 180 288 154Q314 180 315 236Q302 222 288 236Q274 222 261 236Z',lt(c,.45))],keo:['Kẹo mút',c=>L('M286 430L296 340',W_,7)+C(298,316,32,c)+L('M298 316q8-10 14 0t-14 16-24-16 26-26 32 20',W_,6)],chongchong:['Chong chóng',c=>L('M284 440L300 320',W_,7)+[0,90,180,270].map((a,i)=>`<g transform="rotate(${a} 300 312)">${P('M300 312Q300 270 334 276Q330 304 300 312Z',i%2?c:Y_)}</g>`).join('')+C(300,312,7,W_)],
+ sach:['Quyển sách',c=>P('M250 390L288 402 330 388V446L288 460 250 448Z',c)+P('M256 386L288 397 324 384V438L288 451 256 441Z',W_)+L('M288 398V450','#dfe6ee',3)+heart(306,418,.8,c)],micro:['Mi crô',c=>L('M284 440L292 384','#55606f',13)+C(295,370,18,'#8d94a3')+L('M282 366H308M284 374H306M294 354V386','#55606f',2.5)+L('M282 394L300 397',c,6)],trong:['Cái trống',c=>P('M250 400H330V452Q290 466 250 452Z',c)+E(290,400,40,12,W_)+L('M254 410L272 454 290 412 308 456 326 410',Y_,4)],
+ banh:['Bánh kem nhỏ',c=>P('M260 408H318L310 454H268Z','#e2a55c')+L('M274 414l3 36M289 414v38M304 414l-3 36','#c4853c',3)+C(272,400,15,c)+C(306,400,15,c)+C(289,388,18,lt(c,.3))+C(289,368,8,'#d92525')],bapngo:['Bắp rang',c=>P('M256 400H322L312 466H266Z',W_)+L('M272 402l3 62M289 402v62M306 402l-3 62','#d92525',8)+[[264,394],[282,386],[300,388],[316,396],[274,378],[294,374]].map(p=>C(...p,12,'#fff2c0')).join('')],trasua:['Trà sữa',c=>P('M264 392H314L306 464H272Z',lt(c,.4))+[[280,454],[292,456],[286,444],[298,444],[276,444]].map(p=>C(...p,4.5,K_)).join('')+P('M260 384H318V394H260Z',W_)+L('M292 386L300 350',c,6)],
+ qua:['Hộp quà',c=>P('M252 398H328V460H252Z',c)+P('M246 390H334V408H246Z',lt(c,.2))+L('M290 392V460',Y_,9)+bow(290,384,.6,Y_)],mayanh:['Máy ảnh',c=>P('M250 396H266L274 384H304L312 396H330V446H250Z',c)+C(290,422,18,W_)+C(290,422,11,'#2f2f3a')+C(286,418,3.5,W_)+C(320,406,4,Y_)],dan:['Đàn ghi ta',c=>L('M262 440L330 312','#8a5230',11)+C(262,446,28,c)+C(278,416,20,c)+C(265,438,9,K_)+L('M252 460L334 306',W_,2)],
+ quat:['Cái quạt',c=>P('M286 432Q232 372 250 338Q292 306 340 338Q352 378 286 432Z',c)+[-26,-9,9,26].map(x=>L(`M286 428L${290+x*1.4} ${334+Math.abs(x)*.3}`,W_,3)).join('')+flower(292,360,9,W_)],denongsao:['Đèn ông sao',c=>L('M284 440L306 360','#a8622d',6)+star(312,316,44,'#d92525')+star(312,316,29,Y_)+C(312,316,10,W_)],thobong:['Thỏ bông',c=>E(280,372,8,24,c)+E(304,372,8,24,c)+C(292,412,26,c)+E(292,458,24,26,lt(c,.3))+eyes(292,410,10)+C(292,420,3.5,'#ff6f91')],
+});
+delete CAT.pet.list._;
+const hills=(a,b)=>P('M0 470Q200 400 420 460T800 430V700H0Z',a)+P('M0 560Q300 500 800 556V700H0Z',b);
+add('back',{
+ truonghoc:['Trường học',()=>P('M0 0H800V700H0Z','#aee3f7')+P('M90 220H710V560H90Z','#ffd98a')+P('M70 224L400 110 730 224Z','#d9583c')+C(400,180,28,W_)+L('M400 180V164M400 180H412',K_,4)+[130,230,520,620].map(x=>[270,390].map(y=>P(`M${x} ${y}h64v74h-64Z`,'#8fd6f2')+L(`M${x+32} ${y}v74M${x} ${y+37}h64`,W_,5)).join('')).join('')+P('M340 560V360H460V560Z','#8a5230')+C(446,466,6,Y_)+P('M0 556H800V700H0Z','#8fcf6a')+P('M330 700L350 556H450L480 700Z','#e8dcc8')],
+ tiembanh:['Tiệm bánh',()=>P('M0 0H800V700H0Z','#fff1d6')+Array.from({length:8},(_,i)=>P(`M${i*100} 0h50v110q-25 26-50 0Z`,'#ff8fa0')+P(`M${i*100+50} 0h50v110q-25 26-50 0Z`,W_)).join('')+[250,370].map((y,j)=>P(`M30 ${y+44}h220v12h-220ZM550 ${y+44}h220v12h-220Z`,'#a8622d')+[60,120,180,580,640,700].map((x,i)=>P(`M${x} ${y+12}h44l-6 32h-32Z`,'#e2a55c')+C(x+22,y+6,20,['#ff9fc0','#8a5230','#8fdcc0','#ffe14d'][(i+j)%4])+C(x+22,y-14,6,'#d92525')).join('')).join('')+P('M0 560H800V700H0Z','#e9b98a')+L('M0 610H800M0 660H800','#d9a06a',4)],
+ vutru:['Vũ trụ',()=>P('M0 0H800V700H0Z','#1d1a4a')+Array.from({length:60},(_,i)=>C((i*197)%800,(i*113)%560,2+i%3,i%4?W_:'#ffe08a')).join('')+C(150,170,58,'#ff8a3d')+E(150,170,98,17,'none','stroke="#ffe08a" stroke-width="9" transform="rotate(-18 150 170)"')+C(660,130,40,'#8fdcc0')+C(648,120,9,'#5fb8a0')+P('M600 360Q640 270 660 250Q684 276 706 366L690 400H618Z',W_)+C(656,316,14,'#2f9bd6')+P('M612 376L590 410H622ZM700 376L720 410H688Z','#d92525')+P('M632 402h44l-22 48Z',Y_)+P('M0 580Q400 500 800 580V700H0Z','#a9adb8')+[[120,630,34],[620,620,44],[300,670,24]].map(p=>E(p[0],p[1],p[2],p[2]*.35,'#8b8f9c')).join('')],
+ daiduong:['Đáy biển',()=>P('M0 0H800V700H0Z','#2a8fc4')+P('M0 0H800V200Q400 280 0 200Z','#4fb2dd')+[[110,240,'#ff8a3d'],[660,190,'#ffe14d'],[700,390,'#ff9fc0'],[70,420,'#8fdcc0']].map(([x,y,c])=>E(x,y,34,21,c)+P(`M${x+28} ${y}l28-20v40Z`,c)+C(x-16,y-4,4,K_)).join('')+P('M0 580Q200 540 400 580T800 570V700H0Z','#ffe2a6')+[[60,'#ff6f91'],[720,'#ff8a3d'],[150,'#3fb56a'],[640,'#3fb56a']].map(([x,c])=>L(`M${x} 620Q${x-24} 560 ${x} 510M${x} 580Q${x+34} 550 ${x+26} 510M${x} 600Q${x-40} 580 ${x-42} 540`,c,14)).join('')+Array.from({length:18},(_,i)=>C((i*151)%800,(i*89)%520,5+i%5,'#bfe9f8')).join('')+star(240,640,24,'#ff6f91')],
+ sankhau:['Sân khấu',()=>P('M0 0H800V700H0Z','#5a1238')+P('M250 0L120 600H680L550 0Z','#7d1c4e')+P('M300 0L220 600H580L500 0Z','#a02c66')+both800(P('M0 0H170Q150 300 60 420Q110 500 120 600H0Z','#d92550')+L('M50 0Q60 250 20 400M110 0Q110 250 50 410','#b01a40',7))+P('M0 0H800V60'+Array.from({length:8},(_,i)=>`q-50 50-100 0`).join('')+'Z','#e8396b')+P('M0 580H800V700H0Z','#c98a4b')+E(400,630,230,44,'#ffe9a8')+[[230,120],[570,120],[330,90],[470,90],[270,300],[540,280]].map(p=>star(...p,13,Y_)).join('')],
+ tet:['Ngày Tết',()=>P('M0 0H800V700H0Z','#ffe3b0')+P('M0 570H800V700H0Z','#c9583c')+both800(L('M90 590Q100 380 60 250M96 420Q150 340 200 320M84 330Q30 270 20 200M130 370Q140 290 120 230','#7a4a2a',12)+[[60,240],[20,200],[120,226],[200,316],[160,336],[90,300],[40,290],[104,400],[150,290],[60,360],[190,270]].map((p,i)=>flower(...p,13,i%3?'#ff8fb0':'#ffd0dd','#ffe14d')).join('')+P('M50 590H140L126 650H64Z','#2f6fb5'))+[[300,90],[500,90]].map(([x,y])=>L(`M${x} 0V${y}`,Y_,4)+E(x,y+40,38,38,'#d92525')+L(`M${x} ${y+80}v34`,Y_,5)).join('')+P('M340 430H460V500H340Z','#3fb56a')+L('M400 430V500M340 465H460',W_,6)+both800('')],
+ sinhnhat:['Tiệc sinh nhật',()=>P('M0 0H800V700H0Z','#bfe9f8')+L('M0 60Q200 150 400 80T800 60','#e8396b',4)+Array.from({length:12},(_,i)=>{const x=30+i*66,y=66+Math.sin(i*.9)*22;return P(`M${x} ${y}h44l-22 44Z`,['#e8396b',Y_,'#3fb56a','#2f9bd6'][i%4])}).join('')+[[90,250,'#e8396b'],[150,200,Y_],[660,210,'#3fb56a'],[720,260,'#9a5bc9'],[60,350,'#2f9bd6'],[750,370,'#ff8a3d']].map(([x,y,c])=>L(`M${x} ${y+44}Q${x+14} ${y+100} ${x} ${y+170}`,W_,3)+E(x,y,36,44,c)+E(x-12,y-14,7,11,W_,'opacity=".6"')).join('')+P('M0 570H800V700H0Z','#ffd3a8')+P('M560 470H740V580H560Z',W_)+P('M560 470h180v34q-22 24-45 0t-45 0-45 0-45 0Z','#ff9fc0')+[600,650,700].map(x=>L(`M${x} 470V430`,Y_,8)+E(x,420,6,10,'#ff8a3d')).join('')],
+ vuonhoa:['Vườn hoa',()=>P('M0 0H800V700H0Z','#c4ecfa')+C(120,110,52,'#ffe14d')+hills('#a8dc88','#7cc46c')+Array.from({length:34},(_,i)=>{const x=(i*137)%790+5,y=500+(i*53)%180;return Math.abs(x-400)<110&&y<680?'':L(`M${x} ${y}v34`,G_,5)+flower(x,y,12,['#ff6f91',W_,'#ff8a3d','#9a5bc9','#ffe14d'][i%5],i%5===4?'#ff8a3d':'#ffc21a')}).join('')+bfly(220,300,2.4,'#ff9fc0')+bfly(600,240,2,'#9a5bc9')],
+ nongtrai:['Nông trại',()=>P('M0 0H800V700H0Z','#bfe9f8')+C(690,100,50,'#ffe14d')+hills('#c9e07a','#8fcf6a')+P('M80 300L190 220 300 300V530H80Z','#d9483c')+P('M60 306L190 206 320 306 306 322 190 236 74 322Z',W_)+P('M150 400H230V530H150Z','#8c2b22')+L('M150 400L230 530M230 400L150 530',W_,5)+Array.from({length:9},(_,i)=>P(`M${i*100} 540h14v80h-14Z`,W_)).join('')+L('M0 562H800M0 596H800',W_,10)+E(620,480,48,32,W_)+C(576,460,20,'#2f2f3a')+L('M600 506v26M640 506v26','#2f2f3a',9)],
+ keongot:['Xứ kẹo ngọt',()=>P('M0 0H800V700H0Z','#ffd6ea')+C(200,150,40,W_)+C(250,140,52,W_)+C(560,190,46,W_)+C(610,180,34,W_)+P('M0 480Q200 400 420 470T800 440V700H0Z','#c8f0e0')+P('M0 570Q300 520 800 570V700H0Z','#ffb3d1')+[[90,360,'#e8396b'],[700,330,'#9a5bc9'],[180,430,'#ff8a3d'],[620,440,'#2f9bd6']].map(([x,y,c])=>L(`M${x} ${y}V590`,W_,13)+C(x,y,54,c)+L(`M${x} ${y}q14-16 24 0t-24 26-40-26 44-44 52 32`,W_,8)).join('')],
+ tauthuy:['Nhà ga xe lửa',()=>P('M0 0H800V700H0Z','#cfeefa')+hills('#b7dd8c','#93c96f')+P('M0 480H800V500H0Z','#8a5230')+[60,250,540].map((x,i)=>P(`M${x} 340h170v124h-170Z`,['#d92525',Y_,'#2f9bd6'][i])+P(`M${x+18} 362h56v46h-56ZM${x+96} 362h56v46h-56Z`,'#c9efff')+C(x+40,472,20,K_)+C(x+130,472,20,K_)).join('')+P('M0 570H800V700H0Z','#d9d3c8')+L('M0 578H800',Y_,10)],
+ rungcay:['Khu rừng',()=>P('M0 0H800V700H0Z','#d5f0c8')+[[60,'#6fae7c'],[190,'#84bf8c'],[620,'#84bf8c'],[740,'#6fae7c'],[320,'#a3d3a4'],[500,'#a3d3a4']].map(([x,c])=>P(`M${x-14} 300h28v280h-28Z`,'#8a6242')+C(x,240,80,c)+C(x-50,300,54,c)+C(x+50,300,54,c)).join('')+P('M0 560Q400 520 800 560V700H0Z','#6db36a')+[[110,620],[690,630],[230,650]].map(([x,y])=>P(`M${x-9} ${y}h18v28h-18Z`,W_)+P(`M${x-34} ${y+4}Q${x} ${y-50} ${x+34} ${y+4}Z`,'#d92525')+C(x-12,y-10,5,W_)+C(x+10,y-14,6,W_)).join('')],
+ dem:['Đêm trăng',()=>P('M0 0H800V700H0Z','#22356e')+C(600,150,70,'#ffe9a8')+C(626,134,58,'#22356e')+Array.from({length:40},(_,i)=>star((i*173)%800,(i*71)%420,3+i%4,'#ffe9a8')).join('')+P('M0 480Q200 400 420 470T800 440V700H0Z','#31508f')+P('M0 570Q300 520 800 570V700H0Z','#3f69ab')+[[100,470],[660,460]].map(([x,y])=>P(`M${x} ${y}h100v100h-100Z`,'#5b3f63')+P(`M${x-14} ${y}L${x+50} ${y-56} ${x+114} ${y}Z`,'#8c3b5b')+P(`M${x+34} ${y+30}h32v32h-32Z`,'#ffe08a')).join('')],
+});
+/* Hình dán */
+const STK=[...'🦋🌸⭐🌈🎈🐱🐶🦄🐰🍭🍓🎀👑🐝🐞🌻🍦🧁🐠🐳⛄🎄🎁🚀🌙🍄🌷🐥🐼🦊🐸🦁🐘🍉🍒🍩🎂💎🎵🐢🦖🍎🍌🏰🎠🐧🌼💖'].filter(c=>c.trim()&&c!=='\ufe0f');
+/* ---------- Nhân vật (đều là nhân vật tự vẽ của game) ---------- */
+add('hair',{contrai:['Tóc con trai',c=>['',P('M116 176Q96 78 180 74Q206 58 232 78Q302 84 284 176Q278 140 262 130Q236 140 214 124Q190 144 164 128Q130 138 116 176Z',c)+L('M150 100Q190 80 230 96',lt(c,.25),6)]],xu:['Tóc xù',c=>['',P('M114 178Q90 150 110 130 92 104 124 102 122 72 156 82 172 50 200 72 230 50 246 82 280 72 278 104 308 106 290 132 310 152 286 178Q280 148 256 134 200 150 144 134 120 148 114 178Z',c)]]});
+const CHS={
+ mai:{n:'Mai',sk:'#ffd9bd',eye:'#3a1a24'},
+ tuyet:{n:'Công chúa Tuyết',sk:'#ffe9de',eye:'#6a4fc4',look:{dress:'tuyet',hair:'haibui',head:'vuongnho',neck:'sao',wing:'choang',hand:'',shoe:'phale',back:'tuyet'},col:{dress:'#9a5bc9',hair:'#3f5fc4',head:'#cdb0ee',neck:'#cdb0ee',wing:'#cdb0ee',shoe:'#9a5bc9'}},
+ lan:{n:'Lan',sk:'#ffdcb8',eye:'#2b1b1a',look:{dress:'aodai',hair:'ratdai',head:'nonla',shoe:'guoc',hand:'hoa',back:'denlong'},col:{dress:'#a9dcf7',hair:'#2b1b1a',shoe:'#8a5230',hand:'#ff9fc0'}},
+ na:{n:'Na',sk:'#c98a5e',eye:'#2b1b1a',look:{dress:'chanh',hair:'phong',head:'hoalon',shoe:'sandal',hand:'dan',back:'vuonhoa'},col:{dress:'#2f9bd6',hair:'#2b1b1a',head:'#ff8a3d',shoe:'#ff8a3d',hand:'#ffc21a'}},
+ mun:{n:'Mun',sk:'#8a5636',eye:'#2b1b1a',look:{dress:'lienhoan',hair:'ngoisao',head:'',neck:'hat',shoe:'bale',hand:'micro',back:'sankhau'},col:{dress:'#9a5bc9',hair:'#2b1b1a',shoe:'#ffc21a',hand:'#ffc21a'}},
+ nang:{n:'Nắng',sk:'#ffdfc4',eye:'#2f8a5a',fre:1,look:{dress:'',top:'soc',bot:'yemq',hair:'haitet',head:'rom',shoe:'ung',hand:'',pet:'heo',back:'nongtrai'},col:{top:'#d92525',bot:'#3f7fd6',hair:'#e9b44c',head:'#d92525',shoe:'#ffc21a'}},
+ bong:{n:'Bống',sk:'#ffe0cc',eye:'#2f7fbf',fre:1,look:{dress:'',top:'sao',bot:'tutu',hair:'xoan',head:'kep',face:'kinhtron',shoe:'patin',hand:'keo',back:'keongot'},col:{top:'#3fb56a',bot:'#ff9fc0',hair:'#c4452d',head:'#3fb56a',face:'#3f5fc4',shoe:'#9a5bc9',hand:'#ff8a3d'}},
+ ngoc:{n:'Tiên cá Ngọc',sk:'#ffdcc2',eye:'#1f8a8a',look:{dress:'tienca',hair:'song',head:'vonghoa',neck:'ngoc',shoe:'',hand:'',back:'daiduong'},col:{dress:'#9a5bc9',hair:'#3fb56a',head:'#ff9fc0'}},
+ may:{n:'Phù thủy Mây',sk:'#ffe4d6',eye:'#9a5bc9',look:{dress:'phuthuy',hair:'lech',head:'phuthuy',shoe:'bot',hand:'dua',pet:'meo',back:'dem'},col:{dress:'#ff8a3d',hair:'#cdb0ee',head:'#ff8a3d',shoe:'#9a5bc9',hand:'#9a5bc9',pet:'#55506a'}},
+ ti:{n:'Tí',sk:'#f5c79e',eye:'#2b1b1a',look:{dress:'',top:'bongda',bot:'short',hair:'contrai',head:'',shoe:'dabong',hand:'',pet:'cho',back:'congvien'},col:{top:'#d92525',bot:'#3f5fc4',hair:'#2b1b1a',shoe:'#ffc21a',pet:'#c99a6b'}},
+ mit:{n:'Mít',sk:'#b87a4f',eye:'#2b1b1a',look:{dress:'sieunhan',hair:'xu',head:'',wing:'choang',shoe:'ung',hand:'',back:'vutru'},col:{dress:'#d92525',hair:'#2b1b1a',wing:'#d92525',shoe:'#d92525'}},
+ muop:{n:'Mèo Mướp',k:'meo',sk:'#f7b267',eye:'#3f7a2f',look:{dress:'nut',shoe:'',neck:'khan',hand:'sach',back:'truonghoc'},col:{dress:'#1f8a8a',neck:'#ffc21a',hand:'#d92525'}},
+ tho:{n:'Thỏ Cà Rốt',k:'tho',sk:'#f0e4da',eye:'#8a3b4a',look:{dress:'chambi',shoe:'',neck:'',hand:'hoa',back:'vuonhoa'},col:{dress:'#ff8a3d',hand:'#ff8a3d'}},
+ gau:{n:'Gấu Nâu',k:'gau',sk:'#b5794a',eye:'#2b1b1a',look:{dress:'',top:'len',bot:'jean',shoe:'',hand:'banh',back:'rungcay'},col:{top:'#d92525',bot:'#3f5fc4',hand:'#ffc21a'}},
+ cao:{n:'Cáo Cam',k:'cao',sk:'#ff9a4d',eye:'#2b1b1a',look:{dress:'',top:'hoodie',bot:'theothao',shoe:'thethao',hand:'mayanh',back:'rungcay'},col:{top:'#3fb56a',bot:'#2f2f3a',shoe:'#ffffff',hand:'#e8396b'}},
+ truc:{n:'Gấu Trúc',k:'truc',sk:'#ffffff',limb:'#2f2f3a',eye:'#2b1b1a',look:{dress:'kimono',shoe:'',hand:'trasua',back:'rungcay'},col:{dress:'#3fb56a',hand:'#ff9fc0'}},
+ com:{n:'Ếch Cốm',k:'ech',sk:'#8fcf6a',eye:'#2b1b1a',look:{dress:'',top:'mua',bot:'bi',shoe:'ung',hand:'bong',back:'congvien'},col:{top:'#ffc21a',bot:'#2f9bd6',shoe:'#d92525',hand:'#d92525'}},
+ mo:{n:'Kỳ lân Mơ',k:'lan',sk:'#fbeef5',eye:'#9a5bc9',look:{dress:'cauvong',shoe:'phale',hand:'bong',wing:'tien',back:'keongot'},col:{dress:'#9a5bc9',shoe:'#ff9fc0',hand:'#9a5bc9',wing:'#ff9fc0'}},
+ bi:{n:'Khủng long Bi',k:'long',sk:'#7fc8a9',eye:'#2b1b1a',look:{dress:'',top:'soc',bot:'yemq',shoe:'',hand:'chongchong',back:'nongtrai'},col:{top:'#ff8a3d',bot:'#3f5fc4',hand:'#e8396b'}},
+};
+const EARS={ // [sau đầu, trên mặt]
+ meo:s=>[both(P('M122 140L112 48L180 92Z',s)+P('M130 118L124 68L162 94Z','#ffd3cf')),L('M184 98V120M200 94V122M216 98V120',dk(s,.35),7)+both(L('M120 176h20M122 194h18',dk(s,.35),6)+L('M140 214L108 208M140 220L110 224',K_,3))],
+ tho:s=>[both(E(158,46,21,70,s,'transform="rotate(-8 158 46)"')+E(158,50,10,52,'#ffc0c8','transform="rotate(-8 158 50)"')),''],
+ gau:s=>[both(C(130,98,32,s)+C(130,98,17,lt(s,.45))),''],
+ cao:s=>[both(P('M120 146L106 40L184 96Z',s)+P('M130 118L120 66L160 96Z','#5a3222')),both(P('M118 182Q140 246 200 247Q196 212 176 206Q146 208 118 182Z',W_))],
+ truc:s=>[both(C(130,98,32,'#2f2f3a')),both(E(166,186,24,28,'#2f2f3a','transform="rotate(18 166 186)"'))],
+ ech:s=>[both(C(148,96,31,s)),''],
+ lan:s=>[both(P('M128 130L118 62L172 94Z',s)+P('M134 112L128 76L158 96Z','#ffc0dd')),P('M184 104L200 20 216 104Z',Y_)+L('M189 82L210 74M193 60L206 54','#e09a00',4)+P('M200 98Q250 78 276 112Q300 150 292 210Q276 200 270 170Q258 130 216 118Z','#cdb0ee')+P('M200 98Q150 84 128 116Q142 126 160 120Z','#ff9fc0')],
+ long:s=>[[[130,104],[158,76],[200,64],[242,76],[270,104]].map(p=>C(p[0],p[1]+8,19,Y_)).join(''),both(C(186,200,3.5,dk(s,.4))+C(138,150,6,dk(s,.15))+C(150,134,4,dk(s,.15)))],
+};
+const chOf=l=>CHS[l.ch]||CHS.mai;
 const FREE={dress:['hoa','caro'],top:['tim','soc'],bot:['xep','jean'],shoe:['bupbe','thethao'],hair:['dai','haibim','bui'],head:['no','taimeo'],hand:['tui','bong'],back:['phong','congvien']};
-const TABS=['dress','top','bot','shoe','hair','head','hand','back','album'];
+const TABS=['ch','dress','top','bot','shoe','hair','head','face','neck','wing','hand','pet','back','stick','album'],OFF=['shoe','head','face','neck','wing','hand','pet'],TN={ch:'Bạn của bé',stick:'Hình dán',album:'Tủ ảnh'};
 const PAL=['#e8396b','#d92525','#ff8a3d','#ffc21a','#fff08a','#3fb56a','#8fdcc0','#1f8a8a','#2f9bd6','#a9dcf7','#3f5fc4','#9a5bc9','#cdb0ee','#ff9fc0','#ffd0dd','#8a5230','#c99a6b','#f3e0c0','#ffffff','#a9adb8','#2f2f3a'],
  HAIR=['#2b1b1a','#5a3222','#8a5230','#a8622d','#c99a6b','#e9b44c','#fbe08a','#c4452d','#e8396b','#ff9fc0','#9a5bc9','#cdb0ee','#3f5fc4','#2f9bd6','#3fb56a','#f2f2f5'];
 const CN={'#e8396b':'hồng đậm','#d92525':'đỏ','#ff8a3d':'cam','#ffc21a':'vàng','#fff08a':'vàng nhạt','#3fb56a':'xanh lá','#8fdcc0':'xanh bạc hà','#1f8a8a':'xanh cổ vịt','#2f9bd6':'xanh dương','#a9dcf7':'xanh da trời','#3f5fc4':'xanh đậm','#9a5bc9':'tím','#cdb0ee':'tím nhạt','#ff9fc0':'hồng','#ffd0dd':'hồng nhạt','#8a5230':'nâu','#c99a6b':'nâu nhạt','#f3e0c0':'kem','#ffffff':'trắng','#a9adb8':'xám','#2f2f3a':'đen','#2b1b1a':'đen','#5a3222':'nâu đậm','#a8622d':'nâu đỏ','#e9b44c':'vàng','#fbe08a':'vàng nhạt','#c4452d':'đỏ','#f2f2f5':'bạc'};
-const isOpen=(k,i)=>FREE[k].includes(i)||S.open.includes(k+'.'+i);
+const isOpen=(k,i)=>FREE[k]?.includes(i)||Object.keys(CAT[k].list).indexOf(i)%5<2||S.open.includes(k+'.'+i);
 const it=(k,l=S.look,c=S.col)=>l[k]&&CAT[k].list[l[k]]?CAT[k].list[l[k]](c[k]):'';
 const SK='#ffd9bd',SD='#f2b998';
 const dollSvg=(l,c)=>{
- const [hb,hf]=it('hair',l,c)||['',''];
- return E(200,658,104,13,'#0002')+hb+
- both(L(ARM,SK,24)+C(115,398,14,SK))+
- both(P('M164 380H197V636Q180 646 163 636Z',SK)+E(176,644,20,12,SK))+P('M186 236H214V276Q200 286 186 276Z',SD)+P(BOD,SK)+P('M164 300Q200 312 236 300V400Q218 412 200 404Q182 412 164 400Z','#fff')+
- it('shoe',l,c)+(l.dress?it('dress',l,c):it('bot',l,c)+it('top',l,c))+
- both(C(115,398,13,SK))+
- both(C(118,178,13,SK))+E(200,170,83,77,SK)+
- both(E(168,184,12,16,'#3a1a24','class="eye"')+C(172,178,5,'#fff')+L('M154 170Q160 162 168 163','#3a1a24',4)+L('M156 146Q168 138 180 145',dk(c.hair,.1),4)+E(146,208,14,9,'#ff9d9d','opacity=".7"'))+
- P('M182 210Q200 218 218 210Q214 234 200 234Q186 234 182 210Z','#b52a4b')+P('M190 226Q200 220 210 226Q206 234 200 234Q194 234 190 226Z','#ff8fa0')+L('M197 198Q200 201 203 198',SD,4)+
- hf+it('head',l,c)+it('hand',l,c)};
+ const h=chOf(l),SK=h.sk,SD=dk(SK,.13),LB=h.limb||SK,[eb,ef]=h.k?EARS[h.k](SK):['',''],[hb,hf]=it('hair',l,c)||['',''],br=h.k?dk(SK,.4):dk(c.hair,.1);
+ return E(200,658,104,13,'#0002')+it('wing',l,c)+hb+eb+
+ both(L(ARM,LB,24)+C(115,398,14,LB))+
+ both(P('M164 380H197V636Q180 646 163 636Z',LB)+E(176,644,20,12,LB))+P('M186 236H214V276Q200 286 186 276Z',SD)+P(BOD,SK)+P('M164 300Q200 312 236 300V400Q218 412 200 404Q182 412 164 400Z','#fff')+
+ it('shoe',l,c)+(l.dress?it('dress',l,c):it('bot',l,c)+it('top',l,c))+it('neck',l,c)+
+ both(C(115,398,13,LB))+
+ (h.k?'':both(C(118,178,13,SK)))+E(200,170,83,77,SK)+(h.k&&h.k!=='lan'?ef:'')+
+ (h.k&&h.k!=='ech'?E(200,214,34,25,h.k==='cao'?'#ffffff':lt(SK,.55)):'')+
+ both(E(168,184,12,16,h.eye,'class="eye"')+C(172,178,5,'#fff')+L('M154 170Q160 162 168 163',K_,4)+L('M156 146Q168 138 180 145',br,4)+E(146,208,14,9,'#ff9d9d','opacity=".7"')+(h.fre?C(140,202,2,'#c9824f')+C(150,198,2,'#c9824f')+C(156,206,2,'#c9824f'):''))+
+ P('M182 210Q200 218 218 210Q214 234 200 234Q186 234 182 210Z','#b52a4b')+P('M190 226Q200 220 210 226Q206 234 200 234Q194 234 190 226Z','#ff8fa0')+(h.k?h.k==='ech'?'':P('M191 196H209Q208 207 200 207Q192 207 191 196Z',h.k==='tho'||h.k==='lan'?'#ff8aa6':K_):L('M197 198Q200 201 203 198',SD,4))+
+ it('face',l,c)+hf+(h.k==='lan'?ef:'')+it('head',l,c)+it('hand',l,c)+it('pet',l,c)};
+const PC=['#e8396b','#2f9bd6','#ffc21a','#9a5bc9','#3fb56a','#ff8a3d','#ff9fc0','#1f8a8a','#d92525','#cdb0ee','#8a5230','#8fdcc0','#3f5fc4','#c99a6b'];
+const PETC=['#ff8a3d','#c99a6b','#ff9fc0','#9a5bc9','#a9adb8','#2f9bd6','#3fb56a','#8a5230','#3fb56a'];
+const colOf=(k,i)=>S.look[k]===i||k==='hair'||!S.col[k]?S.col[k]:(k==='pet'?PETC:PC)[Object.keys(CAT[k].list).indexOf(i)%(k==='pet'?PETC:PC).length];
 const thumb=(k,i,c)=>{const b=CAT[k].box,r=CAT[k].list[i](c);
  const inn=k==='hair'?r[0]+E(200,170,83,77,SK)+r[1]:r;
  return `<svg viewBox="${b}" preserveAspectRatio="xMidYMid ${k==='back'?'slice':'meet'}" aria-hidden="true" ${k==='back'||k==='hair'?'':'data-fit'}>${inn}</svg>`};
 const fit=el=>el.querySelectorAll('[data-fit]').forEach(v=>{const b=v.getBBox();if(!b.width)return;const m=Math.max(b.width,b.height)*1.24;v.setAttribute('viewBox',`${b.x+b.width/2-m/2} ${b.y+b.height/2-m/2} ${m} ${m}`)});
 let tab='dress';
+const chT=id=>{const h=CHS[id]||CHS.mai,f=fresh();return `<svg viewBox="${h.k==='tho'?'58 -24 284 284':'70 10 260 260'}" aria-hidden="true">${dollSvg({...f.look,head:h.look?.head??f.look.head,...(h.k?{hair:'',head:''}:{}),...h.look,hand:'',pet:'',wing:'',ch:id},{...f.col,...h.col})}</svg>`};
+const pickCh=id=>{const h=CHS[id],f=fresh();S.look={...f.look,...(h.k?{hair:'',head:''}:{}),...h.look,ch:id};S.col={...f.col,...h.col};save();drawAll();hop();sfx.pop();say(['vi','Mình là '+h.n+'!'])};
 const drawDoll=()=>{$('doll').innerHTML=dollSvg(S.look,S.col);$('scene').innerHTML=it('back')};
+const drawStick=()=>{$('stk').innerHTML=S.stick.map(([n,x,y],i)=>`<span data-k="${i}" style="left:${Number(x)}%;top:${Number(y)}%">${STK[n]||''}</span>`).join('')};
+let sd=null;
+$('stk').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-k]');if(!t)return;sd={t,i:+t.dataset.k,x:e.clientX,y:e.clientY,go:false};try{t.setPointerCapture(e.pointerId)}catch(_){}});
+$('stk').addEventListener('pointermove',e=>{if(!sd)return;if(Math.hypot(e.clientX-sd.x,e.clientY-sd.y)>6)sd.go=true;if(!sd.go||!S.stick[sd.i])return;const r=$('stk').getBoundingClientRect(),c=v=>Math.max(3,Math.min(97,v));S.stick[sd.i][1]=c((e.clientX-r.left)/r.width*100);S.stick[sd.i][2]=c((e.clientY-r.top)/r.height*100);sd.t.style.left=S.stick[sd.i][1]+'%';sd.t.style.top=S.stick[sd.i][2]+'%'});
+const su=()=>{if(!sd)return;if(!sd.go){S.stick.splice(sd.i,1);drawStick();sfx.pop()}sd=null;save()};
+$('stk').addEventListener('pointerup',su);$('stk').addEventListener('pointercancel',()=>{sd=null;save()});
 const hop=()=>{const d=$('doll');d.classList.remove('hop');d.getBoundingClientRect();d.classList.add('hop')};
-const drawTabs=()=>{$('tabs').innerHTML=TABS.map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}" aria-label="${k==='album'?'Tủ ảnh':CAT[k].n}">${k==='album'?I.cam:thumb(k,{dress:'hoa',top:'tim',bot:'jean',shoe:'thethao',hair:'haibim',head:'vuong',hand:'gau',back:'congvien'}[k],{dress:'#ffc21a',top:'#2f9bd6',bot:'#3f5fc4',shoe:'#ff8a3d',hair:'#5a3222',head:'#2f9bd6',hand:'#c98a4b'}[k])}</button>`).join('');fit($('tabs'))};
+const drawTabs=()=>{$('tabs').innerHTML=TABS.map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}" aria-label="${TN[k]||CAT[k].n}">${k==='album'?I.cam:k==='ch'?chT(S.look.ch):k==='stick'?`<svg viewBox="0 0 100 100">${heart(50,50,3.4,'#ff9fc0')+star(68,66,20,'#ffc21a')}</svg>`:thumb(k,{dress:'hoa',top:'tim',bot:'jean',shoe:'thethao',hair:'haibim',head:'vuong',hand:'gau',back:'congvien',face:'kinhtim',neck:'ngoc',wing:'buom',pet:'meo'}[k],{dress:'#ffc21a',top:'#2f9bd6',bot:'#3f5fc4',shoe:'#ff8a3d',hair:'#5a3222',head:'#2f9bd6',hand:'#c98a4b',face:'#ffc21a',neck:'#ffffff',wing:'#ff9fc0',pet:'#ff8a3d'}[k])}</button>`).join('');fit($('tabs'))};
 const drawItems=()=>{
  const pal=tab==='hair'?HAIR:PAL;
- $('cols').hidden=tab==='album'||tab==='back';
+ $('cols').hidden=['album','back','stick','ch'].includes(tab);
+ if(tab==='ch'){$('items').innerHTML=Object.keys(CHS).map(i=>`<button data-h="${i}" aria-label="${CHS[i].n}" aria-pressed="${S.look.ch===i}">${chT(i)}</button>`).join('');return}
+ if(tab==='stick'){$('items').innerHTML=`<button data-s="" aria-label="Gỡ hết hình dán">${I.x.replace('0 0 24 24','-8 -8 40 40')}</button>`+STK.map((c,i)=>`<button data-s="${i}" class="emo" aria-label="Hình dán">${c}</button>`).join('');return}
  $('cols').innerHTML=pal.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="Màu ${CN[c]}" aria-pressed="${S.col[tab]===c}"></button>`).join('');
  if(tab==='album'){$('items').innerHTML=S.album.length?S.album.map((a,i)=>`<div class="cell"><button data-a="${i}" aria-label="Mặc lại bộ ${i+1}"><svg viewBox="30 10 340 670" preserveAspectRatio="xMidYMax meet">${dollSvg({...fresh().look,...a.look},{...fresh().col,...a.col})}</svg></button><button class="del" data-d="${i}" aria-label="Xóa ảnh">${I.x}</button></div>`).join(''):`<p class="none">Bấm máy ảnh để cất bộ đồ đẹp vào đây</p>`;return}
- const offable=['head','hand'].includes(tab);
+ const offable=OFF.includes(tab)||tab==='hair'&&!!chOf(S.look).k;
  $('items').innerHTML=(offable?`<button data-i="" aria-label="Bỏ ra" aria-pressed="${!S.look[tab]}">${ic('<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>').replace('0 0 24 24','-12 -12 48 48')}</button>`:'')+
- Object.keys(CAT[tab].list).map(i=>{const o=isOpen(tab,i);return `<button data-i="${i}" class="${o?'':'lock'}" aria-label="${CAT[tab].n} ${i}${o?'':', đang khóa'}" aria-pressed="${S.look[tab]===i}">${thumb(tab,i,S.col[tab])}${o?'':`<span class="pad">${I.lock}</span>`}</button>`}).join('');fit($('items'))};
-function drawAll(){drawDoll();drawTabs();drawItems()}
-const wear=(k,i)=>{S.look[k]=i;
- if(k==='dress'&&i){S.look.top=S.look.bot=''}
+ Object.keys(CAT[tab].list).map(i=>{const o=isOpen(tab,i);return `<button data-i="${i}" class="${o?'':'lock'}" aria-label="${NM[tab+'.'+i]}${o?'':', đang khóa'}" aria-pressed="${S.look[tab]===i}">${thumb(tab,i,colOf(tab,i))}${o?'':`<span class="pad">${I.lock}</span>`}</button>`}).join('');fit($('items'))};
+function drawAll(){drawDoll();drawStick();drawTabs();drawItems()}
+const wear=(k,i)=>{if(i&&S.col[k])S.col[k]=colOf(k,i);S.look[k]=i;
+ if(k==='dress'&&i){S.look.top=S.look.bot='';if(i==='tienca')S.look.shoe=''}
  if(k==='top'||k==='bot'){S.look.dress='';S.look.top||='tim';S.look.bot||='xep'}
- save();drawDoll();drawItems();hop();sfx.pop()};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;tab=b.dataset.k;sfx.pop();drawTabs();drawItems();$('items').scrollTop=0;say(['vi',tab==='album'?'Tủ ảnh':CAT[tab].n])});
+ save();drawDoll();drawItems();hop();sfx.pop();if(i)say(['vi',NM[k+'.'+i]])};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;tab=b.dataset.k;sfx.pop();drawTabs();drawItems();$('items').scrollTop=0;say(['vi',TN[tab]||CAT[tab].n])});
 $('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.col[tab]=b.dataset.c;save();drawDoll();drawItems();sfx.pop();say(['vi','Màu '+CN[b.dataset.c]])});
 $('items').addEventListener('click',e=>{
  const d=e.target.closest('[data-d]');if(d){S.album.splice(+d.dataset.d,1);save();drawItems();sfx.pop();return}
- const a=e.target.closest('[data-a]');if(a){const o=S.album[+a.dataset.a];S.look={...S.look,...o.look};S.col={...S.col,...o.col};save();drawDoll();hop();sfx.pop();return}
+ const a=e.target.closest('[data-a]');if(a){const o=S.album[+a.dataset.a];S.look={...fresh().look,...o.look};S.col={...S.col,...o.col};S.stick=o.stick||[];save();drawStick();drawDoll();hop();sfx.pop();return}
+ const hh=e.target.closest('[data-h]');if(hh){pickCh(hh.dataset.h);return}
+ const st=e.target.closest('[data-s]');if(st){const n=st.dataset.s;if(n==='')S.stick=[];else{S.stick.push([+n,18+R(64),14+R(60)]);if(S.stick.length>24)S.stick.shift()}save();drawStick();sfx.pop();return}
  const b=e.target.closest('[data-i]');if(!b)return;const i=b.dataset.i;
  if(!i||isOpen(tab,i))wear(tab,i);else quiz(tab,i)});
 $('doll').addEventListener('click',()=>{hop();sfx.pop();say(['vi',any(['Mình thích bộ này lắm!','Hôm nay mặc gì nhỉ?','Đẹp quá!','Chào bạn!'])])});
-$('dice').addEventListener('click',()=>{for(const k of TABS)if(k!=='album'){S.look[k]=any(Object.keys(CAT[k].list).filter(i=>isOpen(k,i)));if(S.col[k])S.col[k]=any(k==='hair'?HAIR.slice(0,8):PAL)}
+$('dice').addEventListener('click',()=>{for(const k of TABS)if(CAT[k]){S.look[k]=k==='hair'&&chOf(S.look).k||OFF.includes(k)&&k!=='shoe'&&R(2)?'':any(Object.keys(CAT[k].list).filter(i=>isOpen(k,i)));if(S.col[k])S.col[k]=any(k==='hair'?HAIR.slice(0,8):PAL)}
  if(R(2))S.look.top=S.look.bot='';else S.look.dress='';save();drawDoll();drawItems();hop();sfx.pop()});
-$('snap').addEventListener('click',()=>{S.album.unshift(JSON.parse(JSON.stringify({id:Date.now(),look:S.look,col:S.col})));S.album.length=Math.min(12,S.album.length);save();sfx.snap();hop();tab='album';drawTabs();drawItems();say(['vi','Tách! Đẹp quá!'])});
+$('snap').addEventListener('click',()=>{S.album.unshift(JSON.parse(JSON.stringify({id:Date.now(),look:S.look,col:S.col,stick:S.stick})));S.album.length=Math.min(12,S.album.length);save();sfx.snap();hop();tab='album';drawTabs();drawItems();say(['vi','Tách! Đẹp quá!'])});
 $('giftBtn').addEventListener('click',()=>{const l=[];for(const k in CAT)for(const i in CAT[k].list)if(!isOpen(k,i))l.push([k,i]);const g=any(l);quiz(...(g||[null,null]))});
 
 /* ---------- Câu đố ---------- */
@@ -479,8 +701,10 @@ const GL=[
  {n:'Trừ trong 10',m:10,op:'-',L:ALL,k:['dau','hoa']},
  {n:'Cộng trừ đến 20',m:20,op:'mix',L:ALL,k:['chu','ghep','dau','hoa']}];
 const gTop=()=>S.set.qs?GL.length:8;
-const BL=[{n:'4 màu cơ bản',c:4,s:4},{n:'7 màu',c:7,s:6},{n:'10 màu',c:10,s:6},{n:'Số 1 đến 5',c:10,s:4,num:1},{n:'Màu và to nhỏ',c:10,s:6,big:1}];
-const NEED={g:5,b:10},LV={g:GL,b:BL};
+const BL=[{n:'4 màu cơ bản',c:4,s:4},{n:'7 màu',c:7,s:6},{n:'10 màu',c:10,s:6},{n:'Màu, viên to và nhỏ',c:10,s:4,big:3},{n:'Nhiều viên to và nhỏ',c:10,s:6,big:5}];
+const NL=[{n:'Số 1 đến 5',s:4,a:1,z:5},{n:'Số 1 đến 10',s:4,a:1,z:10},{n:'Số 1 đến 10, nhiều đá',s:6,a:1,z:10},{n:'Số 10 đến 20',s:6,a:10,z:20},{n:'Số 0 đến 20',s:6,a:0,z:20}];
+const AL=[{n:'A B C O T',s:4,L:'ABCOT'},{n:'Thêm D E H I M N',s:4,L:'ABCOTDEHIMN'},{n:'Thêm G K L S U V X',s:6,L:'ABCOTDEHIMNGKLSUVX'},{n:'Ă Â Đ Ê Ô Ơ Ư',s:6,L:'AĂÂDĐEÊOÔƠUƯ'},{n:'Cả bảng chữ cái',s:6,L:ALL}];
+const NEED={g:5,b:10,n:10,c:10},LV={g:GL,b:BL,n:NL,c:AL};
 const cap=()=>{if(S.gl>gTop()){S.gl=gTop();S.gs=0}};
 const drawLv=()=>document.querySelectorAll('[data-lv]').forEach(b=>{cap();const k=b.dataset.lv;b.style.setProperty('--p',S[k+'s']/NEED[k]*100+'%');b.innerHTML=`<b>${Number(S[k+'l'])}</b>`;b.setAttribute('aria-label',`Cấp ${S[k+'l']}, xem các cấp`)});
 const setLv=(k,n)=>{S[k+'l']=n;S[k+'max']=Math.max(S[k+'max'],n);S[k+'s']=0;save();drawLv()};
@@ -489,7 +713,7 @@ const starRow=k=>`<div class="stars">${Array.from({length:NEED[k]},(_,i)=>`<svg 
 document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.lv;sfx.pop();Q=null;
  $('qcard').innerHTML=`<div class="top"><p class="ask">Cấp ${Number(S[k+'l'])}</p><button class="round" id="qx" aria-label="Đóng">${I.x}</button></div>${starRow(k)}<div class="map">${LV[k].slice(0,k==='g'?gTop():9).map((l,i)=>{const o=i<S[k+'max'];return `<button data-go="${i+1}" ${o?'':'disabled'} aria-current="${i+1===S[k+'l']}"><b>${o?i+1:I.lock}</b>${l.n}</button>`}).join('')}</div>`;
  $('quiz').hidden=false;$('qx').addEventListener('click',closeQ);say(['vi',`Con đang ở cấp ${S[k+'l']}.`]);
- $('qcard').querySelector('.map').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.disabled)return;setLv(k,+g.dataset.go);closeQ();sfx.yes();if(k==='b')startBoy()})}));
+ $('qcard').querySelector('.map').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||g.disabled)return;setLv(k,+g.dataset.go);closeQ();sfx.yes();if(k!=='g')startBoy()})}));
 const mkMath=()=>{let{m,op}=GL[Math.min(S.gl,gTop())-1];const easy=m<20,plus=op!=='-'&&!(op==='mix'&&R(2));let a,b,r;
  if(op==='10'){const x=1+R(9);[a,b]=R(3)?[10,x]:[x,10];r=10+x}
  else if(op==='dv'){const u=2+R(8);b=1+R(u-1);a=10+u-b;r=10+u}
@@ -539,22 +763,24 @@ $('qcard').addEventListener('click',async e=>{
  if(q.k)S.open.push(q.k+'.'+q.i);save();say(['vi','Đúng rồi!'],...q.done);
  await wait(1300);if(Q!==q){if(q.k)drawItems();return}
  conf();
- $('qcard').innerHTML=`<div id="gift"><p class="ask">${up?'Lên cấp '+Number(S.gl)+'!':q.k?'Con có đồ mới!':'Giỏi quá!'}</p>${up?'':starRow('g')}<div class="pop">${q.k?thumb(q.k,q.i,S.col[q.k]):`<svg viewBox="0 0 100 100">${star(50,52,40,'#ffc21a')}</svg>`}</div></div>`;fit($('qcard'));
+ $('qcard').innerHTML=`<div id="gift"><p class="ask">${up?'Lên cấp '+Number(S.gl)+'!':q.k?'Con có đồ mới!':'Giỏi quá!'}</p>${up?'':starRow('g')}<div class="pop">${q.k?thumb(q.k,q.i,colOf(q.k,q.i)):`<svg viewBox="0 0 100 100">${star(50,52,40,'#ffc21a')}</svg>`}</div></div>`;fit($('qcard'));
  say(['vi',up?`Chúc mừng con lên cấp ${S.gl}!`:q.k?'Con có đồ mới này!':'Con được một ngôi sao!']);
  await wait(1600);if(Q!==q){if(q.k)drawItems();return}
  $('quiz').hidden=true;Q=null;if(q.k){tab=q.k;drawTabs();wear(q.k,q.i)}});
 
 /* ---------- Công trường ---------- */
 const CL=[['đỏ','red','#e2262e'],['vàng','yellow','#ffd21f'],['xanh dương','blue','#1f6fe0'],['xanh lá','green','#2fa84a'],['cam','orange','#ff8420'],['tím','purple','#8b46c4'],['hồng','pink','#ff8ebc'],['trắng','white','#ffffff'],['đen','black','#2c2c33'],['nâu','brown','#8a5230']];
-const NUMV=['','một','hai','ba','bốn','năm'],NUME=['','one','two','three','four','five'];
-const bl=()=>BL[S.bl-1],nCol=()=>bl().c;
+const NUMV='không một hai ba bốn năm sáu bảy tám chín mười'.split(' '),NUME='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+for(let i=1;i<10;i++)NUMV.push('mười '+(i===5?'lăm':NUMV[i]));NUMV.push('hai mươi');
+const bk=()=>mode==='dig'?S.dk:'b',bl=()=>LV[bk()][S[bk()+'l']-1],nCol=()=>BL[S.bl-1].c;
 const site=$('site');let G=null,mode='dig',raf=0,idle=0;
 const hint=()=>{$('blob').hidden=false;G?.hint?.()};
-const vn=o=>o.num?'số '+NUMV[o.num]:'màu '+o.c[0]+(o.big===undefined?'':o.big?' to':' nhỏ'), en_=o=>o.num?'number '+NUME[o.num]:(o.big===undefined?'':o.big?'big ':'small ')+o.c[1];
-const after=o=>S.set.lang==='en'?[['en',en_(o)+'!']]:[['vi',vn(o)+'!'],S.set.lang==='both'?['en',en_(o)+'!']:null];
-const askC=()=>{const o=G.goal,c=o.c,e=S.set.lang==='en',t=e?en_(o):vn(o).replace(/^màu /,'');
- $('blob').style.background=o.num?'#fff':c[2];$('blob').textContent=o.num||'';
- $('sayT').textContent=t.replace(/^./,x=>x.toUpperCase());$('sayT').style.color=o.num||['#ffd21f','#ffffff','#ff8ebc','#ff8420'].includes(c[2])?'#4a1730':c[2];
+const vn=o=>o.num!==undefined?'số '+NUMV[o.num]:o.ch?'chữ '+VI.find(q=>q[0]===o.ch)[1]:'màu '+o.c[0]+(o.big===undefined?'':o.big?' to':' nhỏ'), en_=o=>o.num!==undefined?'number '+NUME[o.num]:o.ch?'letter '+o.ch:(o.big===undefined?'':o.big?'big ':'small ')+o.c[1];
+const sy=o=>o.num!==undefined?String(o.num):o.ch||'',noEn=o=>o.ch&&!/^[A-Z]$/.test(o.ch),useEn=o=>S.set.lang==='en'&&!noEn(o);
+const after=o=>useEn(o)?[['en',en_(o)+'!']]:[['vi',vn(o)+'!'],S.set.lang==='both'&&!noEn(o)?['en',en_(o)+'!']:null];
+const askC=()=>{const o=G.goal,c=o.c,e=useEn(o),y=sy(o),t=y?(e?en_(o).split(' ')[0]:o.ch?'chữ':'số')+' '+y:e?en_(o):vn(o).replace(/^màu /,'');
+ $('blob').style.background=y?'#fff':c[2];$('blob').textContent=y;
+ $('sayT').textContent=t.replace(/^./,x=>x.toUpperCase());$('sayT').style.color=y||['#ffd21f','#ffffff','#ff8ebc','#ff8420'].includes(c[2])?'#4a1730':c[2];
  $('blob').hidden=!!voice(e?'en':'vi');clearTimeout(idle);idle=setTimeout(hint,9000);
  say(mode==='dig'?(e?['en',`Dig the ${en_(o)} rock!`]:['vi',`Xúc viên đá ${vn(o)} nào!`]):e?['en',`The ${c[1]} car goes to the ${c[1]} garage!`]:['vi',`Xe màu ${c[0]}! Đưa xe về nhà màu ${c[0]} nhé!`])};
 $('say').addEventListener('click',()=>G&&askC());
@@ -577,8 +803,8 @@ function startDig(){
  `<g id="rocks"></g><g id="arm"></g>`;
  slots.forEach((_,i)=>addRock(i));pickGoal();drawArm();askC();
  g.hint=()=>document.querySelectorAll('#rocks>g').forEach(e=>{if(g.rocks[+e.dataset.r]===g.goal)e.firstElementChild.classList.add('pulse')})}
-const pool=()=>{const l=bl(),cs=CL.slice(0,l.c);return l.num?[1,2,3,4,5].map(n=>({k:n,num:n,c:any(CL.slice(0,7))})):l.big?CL.slice(0,4).flatMap(c=>[true,false].map(b=>({k:c[0]+b,c,big:b}))):cs.map(c=>({k:c[0],c}))};
-const draw=o=>rock(o.c[2],o.big===undefined?44:o.big?56:27)+(o.num?`<text y="20" text-anchor="middle" font-size="58" font-weight="800" fill="#fff" stroke="#4a1730" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${o.num}</text>`:'');
+const pool=()=>{const l=bl();return l.z?Array.from({length:l.z-l.a+1},(_,i)=>({k:'s'+(l.a+i),num:l.a+i,c:any(CL.slice(0,7))})):l.L?[...l.L].map(x=>({k:x,ch:x,c:any(CL.slice(0,7))})):l.big?CL.slice(0,l.big).flatMap(c=>[true,false].map(b=>({k:c[0]+b,c,big:b}))):CL.slice(0,l.c).map(c=>({k:c[0],c}))};
+const draw=o=>rock(o.c[2],o.big===undefined?44:o.big?56:27)+(sy(o)?`<text y="22" text-anchor="middle" font-size="${sy(o).length>1?52:62}" font-weight="800" fill="#fff" stroke="#4a1730" stroke-width="10" paint-order="stroke" stroke-linejoin="round">${sy(o)}</text>`:'');
 const addRock=i=>{const g=G,ks=g.rocks.filter(Boolean).map(o=>o.k);g.rocks[i]=any(pool().filter(o=>!ks.includes(o.k)));
  const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.dataset.r=i;e.setAttribute('transform',`translate(${g.slots[i][0]} ${g.slots[i][1]})`);e.innerHTML=`<g class="pop">${C(0,0,62,'transparent')}${draw(g.rocks[i])}</g>`;$('rocks').querySelector(`[data-r="${i}"]`)?.remove();$('rocks').append(e)};
 const pickGoal=()=>{let c;const o=[...new Set(G.rocks)];do c=any(o);while(o.length>1&&c===G.goal);G.goal=c};
@@ -595,20 +821,20 @@ const slide=(el,f,to,y,s,ms)=>new Promise(res=>{const g=G,t0=performance.now(),s
 const NUM=['','Một','Hai','Ba','Bốn','Năm'];
 async function dig(i){const g=G;if(g.busy)return;const c=g.rocks[i],el=$('rocks').querySelector(`[data-r="${i}"]`);if(!c||!el)return;
  if(c!==g.goal){sfx.no();const f=el.firstElementChild;f.classList.remove('pop','wob');f.getBoundingClientRect();f.classList.add('wob');clearTimeout(idle);
-  const l=S.set.lang;say(l==='en'?['en',`That is ${en_(c)}. Find ${en_(g.goal)}!`]:['vi',`Đây là viên ${vn(c)}. Mình tìm viên ${vn(g.goal)} nhé!`]);$('blob').hidden=false;setTimeout(()=>{if(G===g&&!g.busy)hint()},900);return}
- g.busy=true;clearTimeout(idle);S.n.color++;const up=point('b');say(...after(c));sfx.dig();
+  say(useEn(c)&&useEn(g.goal)?['en',`That is ${en_(c)}. Find ${en_(g.goal)}!`]:['vi',`Đây là viên ${vn(c)}. Mình tìm viên ${vn(g.goal)} nhé!`]);$('blob').hidden=false;setTimeout(()=>{if(G===g&&!g.busy)hint()},900);return}
+ g.busy=true;clearTimeout(idle);const K=S.dk;S.n[K==='b'?'color':K==='n'?'dso':'dchu']++;const up=point(K);say(...after(c));sfx.dig();
  const[x,y]=g.slots[i];
  if(!await glide([x,y-46*g.s],850))return;el.remove();sfx.pop();g.rocks[i]=null;
  if(!await glide([g.tx-60*g.s,g.gy-190*g.s],1000,draw(c)))return;
  g.load++;sfx.drop();const p=[[-104,-122],[-52,-124],[0,-122],[-78,-158],[-26,-158]][g.load-1];
  $('cargo').insertAdjacentHTML('beforeend',`<g transform="translate(${p}) scale(.78)"><g transform="scale(.86)">${draw(c)}</g></g>`);
- drawArm();say(['vi',NUM[g.load]+'!'],g.load===1||g.load===3?['vi',praise(0)]:null);
+ drawArm();say(K==='b'?['vi',NUM[g.load]+'!']:null,g.load===1||g.load===3?['vi',praise(0)]:null);
  if(!await glide(g.rest,600))return;
  if(g.load===5){conf();sfx.yes();say(['vi','Năm viên đá! Đầy xe rồi. Đi thôi!']);await wait(1500);if(G!==g)return;sfx.horn();
   if(!await slide($('trk'),g.tx,g.W+260,g.gy+14,g.s,1900))return;$('cargo').innerHTML='';$('trkb').innerHTML=dump(any(['#1f6fe0','#2fa84a','#e2262e','#ff8420','#8b46c4']));g.load=0;
   if(!await slide($('trk'),-260,g.tx,g.gy+14,g.s,1900))return}
  else await wait(500);
- if(G!==g)return;if(up){conf();sfx.yes();say(['vi',`Chúc mừng con lên cấp ${S.bl}!`]);await wait(2600);if(G===g)startDig();return}
+ if(G!==g)return;if(up){conf();sfx.yes();say(['vi',`Chúc mừng con lên cấp ${S[K+'l']}!`]);await wait(2600);if(G===g)startDig();return}
  if(G!==g)return;addRock(i);pickGoal();g.busy=false;askC()}
 
 /* Ô tô về nhà */
@@ -638,8 +864,9 @@ site.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id||drag.g!
 const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.g!==G||G.busy)return;const g=G,i=g.hs.findIndex(h=>Math.abs(h[0]-g.p[0])<g.gw*.6&&g.p[1]<g.gy+130);if(i>=0)park(i);else drive(g.home,350)};
 site.addEventListener('pointerup',drop);site.addEventListener('pointercancel',drop);
 const modeIcon=()=>{$('mode').innerHTML=mode==='dig'?`<svg viewBox="-120 -130 240 150">${CAR[0]('#e2262e')}</svg>`:`<svg viewBox="-60 -60 120 120">${rock('#ffc21a')}</svg>`};
-const startBoy=()=>{drag=null;modeIcon();mode==='dig'?startDig():startCar()};
+const startBoy=()=>{drag=null;modeIcon();$('dk').hidden=mode!=='dig';document.querySelectorAll('#dk button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dk===S.dk));$('blv').dataset.lv=bk();drawLv();mode==='dig'?startDig():startCar()};
 $('mode').addEventListener('click',()=>{mode=mode==='dig'?'car':'dig';sfx.pop();startBoy()});
+$('dk').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;S.dk=b.dataset.dk;save();sfx.pop();startBoy()});
 let rz=0;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('boy').hidden&&G){const v=site.viewBox.baseVal,r=site.getBoundingClientRect();if(Math.abs(v.width/v.height-r.width/r.height)>.02)startBoy()}},250)}).observe(site);
 
 /* ---------- Góc phụ huynh ---------- */
@@ -650,8 +877,8 @@ function gate(){const a=6+R(4),b=6+R(4),r=a*b;const o=shuf([r,r+a,r-b,r+10]);
 $('gear').addEventListener('click',gate);
 const F={rate:'v',vn:'v',lang:'v',n1:'v',n2:'v',qm:'c',qs:'c',qv:'c',qe:'c',snd:'c'};
 for(const k in F)$(k).addEventListener(F[k]==='c'||$(k).tagName==='SELECT'?'change':'input',()=>{S.set[k]=F[k]==='c'?$(k).checked:k==='rate'?+$(k).value:$(k).value;if(k==='qs')drawPar();save();if(k==='rate'||k==='vn')say(['vi','Chữ bờ ở đâu? Hai cộng ba bằng mấy?'])});
-for(const k of['gl','bl'])$(k).addEventListener('change',()=>setLv(k[0],+$(k).value));
-const drawPar=()=>{$('vn').replaceChildren(...[['','Tự chọn giọng tốt nhất'],...viV().map(v=>[v.voiceURI,v.name])].map(([v,t])=>new Option(t,v)));for(const[k,L]of[['gl',GL],['bl',BL]]){$(k).innerHTML=L.slice(0,L===GL?gTop():L.length).map((l,i)=>`<option value="${i+1}">${i+1}. ${l.n}</option>`).join('');$(k).value=S[k]}for(const k in F)F[k]==='c'?$(k).checked=S.set[k]:$(k).value=S.set[k];$('stats').innerHTML=[['math','phép tính'],['vi','tiếng Việt'],['en','chữ Anh'],['color','màu sắc']].map(([k,t])=>`<div><b>${Number(S.n[k])}</b>${t}</div>`).join('');vmsg();rst=0;$('reset').textContent='Chơi lại từ đầu'};
+for(const k of['gl','bl','nl','cl'])$(k).addEventListener('change',()=>setLv(k[0],+$(k).value));
+const drawPar=()=>{$('vn').replaceChildren(...[['','Tự chọn giọng tốt nhất'],...viV().map(v=>[v.voiceURI,v.name])].map(([v,t])=>new Option(t,v)));for(const[k,L]of[['gl',GL],['bl',BL],['nl',NL],['cl',AL]]){$(k).innerHTML=L.slice(0,L===GL?gTop():L.length).map((l,i)=>`<option value="${i+1}">${i+1}. ${l.n}</option>`).join('');$(k).value=S[k]}for(const k in F)F[k]==='c'?$(k).checked=S.set[k]:$(k).value=S.set[k];$('stats').innerHTML=[['math','phép tính'],['vi','tiếng Việt'],['en','chữ Anh'],['color','màu sắc'],['dso','số (máy xúc)'],['dchu','chữ (máy xúc)']].map(([k,t])=>`<div><b>${Number(S.n[k])}</b>${t}</div>`).join('');vmsg();rst=0;$('reset').textContent='Chơi lại từ đầu'};
 let rst=0;
 $('reset').addEventListener('click',()=>{if(!rst){rst=1;$('reset').textContent='Bấm lần nữa để xóa';return}const f=fresh();S={...f,epoch:S.epoch+1,set:S.set,album:[]};save();drawPar()});
 $('test').addEventListener('click',()=>{sfx.yes();say(['vi','Xin chào! Hai cộng ba bằng năm.'],['en','Hello!'])});
