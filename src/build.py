@@ -1,0 +1,34 @@
+# Dựng bản app (PWA) từ index.html: python3 build.py <index.html> <font css> <thư mục ra>
+import sys,re,subprocess,json,hashlib,os
+src,css,out=sys.argv[1:4]; s=open(src).read(); f=open(css).read(); names={}
+keep=[]
+for name,b in re.findall(r'/\* ([\w-]+) \*/\s*(@font-face \{.*?\})',f,re.S):
+    if name=='devanagari': continue
+    u=re.search(r'url\((.*?)\)',b)[1]
+    if u not in names:
+        names[u]=f'font-{len(names)}.woff2'
+        subprocess.run(['curl','-sfo',os.path.join(out,names[u]),u],check=True)
+    keep.append(b.replace(u,names[u]))
+def r(a,b):
+    global s
+    assert s.count(a)==1,a; s=s.replace(a,b)
+r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">','''<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Góc chơi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ffb7b0">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">''')
+r('initial-scale=1">','initial-scale=1,maximum-scale=1,viewport-fit=cover">')
+r('<style>\n','<style>\n'+'\n'.join(keep)+'\n')
+r('--st:0px;--sb:0px;--sl:0px;--sr:0px;','--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);')
+r('</body>',"<script>if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>\n</body>")
+open(out+'/index.html','w').write(s)
+json.dump({"name":"Góc chơi của bé","short_name":"Góc chơi","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#ffd3cf","theme_color":"#ffb7b0","icons":[{"src":f"icon-{n}.png","sizes":f"{n}x{n}","type":"image/png"} for n in(192,512)]},open(out+'/manifest.webmanifest','w'),ensure_ascii=False)
+v=hashlib.sha1(s.encode()).hexdigest()[:8]
+files=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']+list(names.values())
+open(out+'/sw.js','w').write(f"""const V='goc-choi-{v}',F={json.dumps(files)};
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('goc-choi-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+// Trang: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
+addEventListener('fetch',e=>{{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+ e.respondWith(e.request.mode==='navigate'?fetch(e.request).then(r=>{{if(r.ok){{const c=r.clone();caches.open(V).then(x=>x.put('./',c))}}return r}}).catch(()=>caches.match('./')):caches.match(e.request).then(r=>r||fetch(e.request)))}});
+""")
