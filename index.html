@@ -73,14 +73,13 @@ section{position:absolute;inset:0;overflow:hidden}
 .round:active,.big:active,.pick button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
 .round svg{width:34px;height:34px}
 
-#home{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr)}
+#home{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
 #gearWrap{position:absolute;inset:0 0 auto auto}
 #home>button:not(#xm){position:relative;overflow:hidden}
 #home>button:not(#xm)>svg{position:absolute;inset:0;width:100%;height:100%}
-#home b{position:absolute;left:50%;bottom:calc(5% + var(--sb));transform:translateX(-50%);background:#fff;border-radius:99px;padding:6px 28px;font-size:clamp(22px,2.9vw,36px);font-weight:800;line-height:1.3;white-space:nowrap;box-shadow:0 6px 0 #0003}
-#logo{position:absolute;left:50%;top:calc(12px + var(--st));transform:translateX(-50%);z-index:2;pointer-events:none;background:#fff;border-radius:99px;padding:0 26px;font-size:clamp(34px,5vw,60px);font-weight:800;line-height:1.3;letter-spacing:.02em;box-shadow:0 6px 0 #0002;display:flex}
+#home b{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:5px 24px;font-size:clamp(20px,2.7vw,36px);font-weight:800;line-height:1.3;white-space:nowrap;box-shadow:0 6px 0 #0003}
+#logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;background:#fff;border-radius:99px;padding:0 26px;font-size:clamp(34px,5vw,60px);font-weight:800;line-height:1.3;letter-spacing:.02em;box-shadow:0 6px 0 #0002;display:flex}
 #logo span:nth-child(even){transform:translateY(-3%)rotate(6deg)}#logo span:nth-child(odd){transform:rotate(-5deg)}
-@media(orientation:portrait){#logo{left:max(12px,var(--sl));transform:none;font-size:clamp(32px,7vw,56px);padding:0 18px}}
 #xm{position:absolute;right:max(14px,var(--sr));top:calc(84px + var(--st));z-index:2;font-size:34px;line-height:1;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 #xm[aria-pressed=true]{background:#ffd65c}
 #snow{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden}
@@ -167,6 +166,36 @@ section{position:absolute;inset:0;overflow:hidden}
 #blob{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:3px solid #0002;flex:none}
 @media(max-width:760px){#say{top:calc(84px + var(--st))}}
 
+#paint{background:#bfe9dc}
+#ppick,#pwork{position:absolute;inset:0;display:flex}
+#ppick{flex-direction:column}
+.ptop{display:flex;gap:12px;align-items:center;padding:calc(12px + var(--st)) 0 8px max(12px,var(--sl))}
+#ptabs{display:flex;gap:8px;overflow-x:auto;padding:4px max(12px,var(--sr)) 6px 0;scrollbar-width:none;touch-action:pan-x}
+#ptabs::-webkit-scrollbar,#ppat::-webkit-scrollbar{display:none}
+#ptabs button{flex:none;background:#fff;border-radius:99px;height:52px;padding:0 18px;font-weight:800;font-size:18px;white-space:nowrap;box-shadow:0 4px 0 #0002}
+#ptabs [aria-pressed=true]{background:#ffd65c}
+#pgrid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:max-content;gap:14px;padding:8px max(14px,var(--sr)) calc(24px + var(--sb)) max(14px,var(--sl))}
+#pgrid button{background:#fff;border-radius:24px;aspect-ratio:1;padding:12px;box-shadow:0 5px 0 #0002}
+#pgrid svg{width:100%;height:100%}
+#pgrid .art [stroke-width="2.500"]{stroke-width:1.3px}
+#pwork{padding:calc(12px + var(--st)) max(12px,var(--sr)) calc(12px + var(--sb)) max(12px,var(--sl));gap:12px}
+#pback{position:absolute;left:max(18px,var(--sl));top:calc(18px + var(--st));z-index:2;font-size:28px;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+#psheet{flex:1;min-height:0;background:#fff;border-radius:26px;box-shadow:0 6px 0 #0002;padding:10px;touch-action:none}
+#pcan{width:100%;height:100%;touch-action:none}
+#pside{flex:none;width:min(36vw,360px);display:flex;flex-direction:column;gap:10px;min-height:0}
+#ptool{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#ptool button{background:#fff;border-radius:18px;height:58px;font-size:29px;line-height:1;box-shadow:0 4px 0 #0002;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+#ptool [aria-pressed=true]{background:#ffd65c}
+#ppal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;background:#fff;border-radius:22px;padding:10px;justify-items:center}
+#ppal button{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0003}
+#ppal [aria-pressed=true]{box-shadow:0 0 0 5px var(--ink)}
+#ppat{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:max-content;gap:7px;background:#fff;border-radius:22px;padding:10px;scrollbar-width:none}
+#ppat button{aspect-ratio:1;border-radius:14px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 2px #0002}
+#ppat .em{font-size:clamp(24px,3vw,34px);line-height:1;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
+#ppat [aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+@media(orientation:portrait){#pwork{flex-direction:column}#pside{width:auto;gap:8px}#ppal{grid-template-columns:repeat(11,1fr);gap:5px;padding:8px}#ppat{flex:none;display:flex;overflow-x:auto;overflow-y:hidden;padding:9px;touch-action:pan-x}#ppat button{flex:none;width:50px;height:50px}#ppat .em{font-size:30px}}
+@media(max-width:600px){#pgrid{grid-template-columns:repeat(2,1fr)}#ptool button{height:52px}}
+@media(max-height:480px){#pside{gap:6px}#ptool button{height:44px;font-size:24px;border-radius:13px}#ppal{gap:4px;padding:6px}#ppal button{max-width:32px;border-width:2px}#ppat{padding:6px;gap:5px;grid-template-columns:repeat(6,1fr)}#ptabs button{height:44px}}
 #pia{background:#4a1730;display:block}
 #pscene{position:absolute;inset:0 0 40%;width:100%;height:60%}
 #pdoll{position:absolute;left:0;right:0;margin:auto;bottom:calc(44% + var(--sb));height:36%;width:auto}
@@ -239,7 +268,7 @@ section{position:absolute;inset:0;overflow:hidden}
 @keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 @keyframes fall{to{transform:translateY(112vh) rotate(700deg)}}
 @media(orientation:portrait){
- #home{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+ 
  #dress{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,54fr) minmax(0,46fr)}
  #ward{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
  #items{grid-row:3;grid-column:1}
@@ -261,10 +290,17 @@ section{position:absolute;inset:0;overflow:hidden}
 <section id="home">
  <button id="goGirl" aria-label="Tủ đồ"></button>
  <button id="goBoy" aria-label="Công trường"></button>
+ <button id="goPnt" aria-label="Tô màu"></button>
  <button id="goPia" aria-label="Đàn piano"></button>
  <p id="logo" aria-label="RyKy"><span style="color:#e8396b">R</span><span style="color:#ff8a3d">y</span><span style="color:#1e9e54">K</span><span style="color:#2f7fd0">y</span></p>
  <button id="xm" class="round" aria-label="Chủ đề Noel">🎅</button>
  <span id="gearWrap"><button class="round" id="gear" aria-label="Góc phụ huynh"></button></span>
+</section>
+
+<section id="paint" hidden>
+ <div id="ppick"><div class="ptop"><button class="round" data-home aria-label="Về nhà"></button><div id="ptabs" role="group" aria-label="Loại tranh"></div></div><div id="pgrid"></div></div>
+ <div id="pwork" hidden><button class="round" id="pback" aria-label="Chọn tranh khác">🖼️</button><div id="psheet"><svg id="pcan" role="img" aria-label="Tranh tô màu"></svg></div>
+  <div id="pside"><div id="ptool" role="group" aria-label="Dụng cụ"></div><div id="ppal" role="group" aria-label="Chọn màu"></div><div id="ppat" role="group" aria-label="Chọn kiểu"></div></div></div>
 </section>
 
 <section id="pia" hidden>
@@ -1024,6 +1060,95 @@ $('mode').addEventListener('click',()=>{mode=mode==='dig'?'car':'dig';sfx.pop();
 $('dk').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;S.dk=b.dataset.dk;save();sfx.pop();startBoy()});
 let rz=0;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('boy').hidden&&G){const v=site.viewBox.baseVal,r=site.getBoundingClientRect();if(Math.abs(v.width/v.height-r.width/r.height)>.02)startBoy()}},250)}).observe(site);
 
+/* ---------- Tô màu ---------- */
+const K2='#4a2a3a',Wq='#fff';
+const R_=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const wh2=(x,y,r)=>C(x,y,r,'#777')+C(x,y,r*.5,'#ddd');
+const chLook=id=>{const h=CHS[id],f=fresh();return[{...f.look,...(h.k?{hair:'',head:''}:{}),...h.look,ch:id,pt:{},pet:''},{...f.col,...h.col}]};
+const digger=P('M-70 -150H30V-62H-70Z',Wq)+P('M-96 -112H-60V-52H-96Z',Wq)+P('M-52 -138H18V-92H-52Z',Wq)+P('M-96 -66H56V-46H-96Z',Wq)+P('M30 -100L80 -230L104 -222L58 -84Z',Wq)+P('M84 -236L196 -150L182 -130L74 -212Z',Wq)+C(88,-224,13,'#777')+P('M150 -140H232Q236 -84 192 -80Q146 -84 150 -140Z',Wq)+R_(-116,-46,190,50,25,Wq)+[-90,-56,-22,12,48].map(x=>C(x,-21,14,'#777')).join('');
+const petal=(x,y,n,r,l,w)=>Array.from({length:n},(_,i)=>E(x,y-r,w,l,Wq,`transform="rotate(${i*360/n} ${x} ${y})"`)).join('');
+const PICS=[['🐱','Con vật',[
+ ...['meo','cho','tho','kylan','vit','chimcanhcut','rua','khunglong','heo','cao','gaumeo'].map(i=>[NM['pet.'+i],()=>CAT.pet.list[i]('#ffa14d')]),
+ ['Cá vàng',()=>P('M250 200Q330 110 350 130Q330 200 350 270Q330 290 250 200Z',Wq)+P('M150 120Q190 50 240 80Q240 110 220 130Z',Wq)+E(170,200,120,85,Wq)+P('M150 150Q210 200 150 250Q130 200 150 150Z',Wq)+P('M210 150Q260 200 210 250Q190 200 210 150Z',Wq)+C(100,180,16,Wq)+C(98,180,7,K_)+L('M66 220Q84 234 100 222',K_,5)+C(40,120,12,Wq)+C(60,80,8,Wq)+C(30,60,14,Wq)],
+ ['Con bướm',()=>both(P('M200 200Q120 60 50 100Q20 180 180 220Z',Wq)+P('M200 220Q60 220 70 310Q130 370 200 250Z',Wq)+C(100,140,24,Wq)+C(150,180,12,Wq)+C(120,280,20,Wq)+L('M200 140Q180 90 150 80',K_,5)+C(148,78,8,Wq))+E(200,220,16,84,Wq)+C(200,132,24,Wq)+C(192,130,3,K_)+C(208,130,3,K_)+L('M192 142Q200 150 208 142',K_,4)],
+ ['Cá voi',()=>P('M60 230Q60 110 200 110Q310 110 330 200Q350 200 350 150Q390 130 400 160Q440 140 450 170Q430 200 400 200Q400 310 260 320Q90 330 60 230Z',Wq)+P('M66 250Q160 290 330 270Q300 316 240 320Q100 326 66 250Z',Wq)+C(120,200,8,K_)+L('M86 236Q104 250 124 240',K_,5)+P('M190 240Q220 300 170 310Q160 270 190 240Z',Wq)+P('M180 100Q170 60 130 60Q140 40 180 56Q200 20 230 40Q250 50 220 60Q200 70 200 100Z',Wq)],
+ ['Con voi',()=>E(230,230,120,100,Wq)+R_(140,290,50,90,14,Wq)+R_(270,290,50,90,14,Wq)+C(120,170,80,Wq)+P('M80 200Q30 220 40 320Q60 340 76 320Q76 260 120 240Z',Wq)+E(180,170,48,66,Wq)+E(182,172,30,46,Wq)+C(94,150,8,K_)+L('M345 210Q380 230 374 270',K_,7)+[150,166,284,300].map(x=>E(x,374,7,6,Wq)).join('')],
+ ['Con cú',()=>E(200,230,110,130,Wq)+P('M110 130L100 60L170 100ZM290 130L300 60L230 100Z',Wq)+E(200,270,70,80,Wq)+both(P('M94 200Q40 260 100 330Q124 260 94 200Z',Wq)+C(158,160,42,Wq)+C(158,160,24,Wq)+C(158,160,10,K_)+E(170,362,20,10,Wq))+P('M200 172L184 200 200 216 216 200Z',Wq)+[[176,250],[224,250],[200,280],[170,306],[230,306]].map(p=>P(`M${p[0]-14} ${p[1]}q14 24 28 0Z`,Wq)).join('')],
+ ['Ốc sên',()=>P('M60 330Q40 330 50 300L90 290Q90 210 60 190Q70 170 100 180Q140 220 150 290H360Q390 330 340 332Z',Wq)+C(250,210,104,Wq)+C(250,216,72,Wq)+C(250,222,42,Wq)+C(250,226,18,Wq)+L('M72 184L50 130M96 180L100 124',K_,6)+C(50,124,12,Wq)+C(100,118,12,Wq)+C(84,216,5,K_)]]],
+['👸','Nhân vật',Object.keys(CHS).map(i=>[CHS[i].n,()=>dollSvg(...chLook(i))])],
+['🚜','Xe cộ',[['Ô tô con',()=>CAR[0](Wq)],['Xe buýt',()=>CAR[1](Wq)],['Xe tải nhỏ',()=>CAR[2](Wq)],['Xe ben chở đá',()=>[[-104,-122],[-52,-128],[0,-122],[-78,-160],[-26,-162]].map(p=>C(...p,28,Wq)).join('')+dump(Wq)],['Máy xúc',()=>digger],
+ ['Tàu hỏa',()=>R_(40,150,120,120,14,Wq)+R_(60,170,80,50,8,Wq)+P('M30 150L60 120H140L170 150Z',Wq)+R_(160,190,150,80,14,Wq)+P('M250 190V130H236L228 104H300L292 130H278V190Z',Wq)+C(284,84,20,Wq)+C(320,56,26,Wq)+C(366,30,32,Wq)+C(196,190,18,Wq)+P('M310 220L350 272H310Z',Wq)+wh2(80,280,30)+wh2(170,280,30)+wh2(260,280,30)+C(300,216,9,Wq)],
+ ['Máy bay',()=>P('M60 210Q80 150 200 150H330L380 80H420L396 190Q400 250 330 250H120Q60 250 60 210Z',Wq)+P('M200 210H290L230 340H180Z',Wq)+P('M210 150L250 70H290L280 150Z',Wq)+P('M66 200Q90 160 130 160V200Z',Wq)+[170,210,250,290].map(x=>C(x,182,12,Wq)).join('')+C(60,330,26,Wq)+C(96,320,34,Wq)+C(134,334,24,Wq)],
+ ['Tên lửa',()=>P('M200 20Q270 90 270 220V290H130V220Q130 90 200 20Z',Wq)+P('M200 20Q240 60 256 116H144Q160 60 200 20Z',Wq)+C(200,170,34,Wq)+C(200,170,20,Wq)+both(P('M130 220L70 300V350L130 310Z',Wq))+P('M150 290H250V316H150Z',Wq)+P('M160 316Q140 380 200 420Q260 380 240 316Z',Wq)+P('M180 316Q176 356 200 380Q224 356 220 316Z',Wq)+star(60,100,24,Wq)+star(340,150,24,Wq)+star(330,50,16,Wq)],
+ ['Con thuyền',()=>P('M60 270H360L320 340H110Z',Wq)+R_(196,60,12,210,4,Wq)+P('M190 70V250H80Z',Wq)+P('M214 90L330 250H214Z',Wq)+P('M208 60L250 44 208 30Z',Wq)+[120,200,280].map(x=>C(x,300,12,Wq)).join('')+P('M20 340Q50 320 80 340T140 340T200 340T260 340T320 340T380 340T400 340V400H20Z',Wq)+C(350,60,36,Wq)],
+ ['Xe đạp',()=>[90,310].map(x=>`<circle cx="${x}" cy="270" r="70" fill="${Wq}"/>`+C(x,270,52,Wq)+C(x,270,12,Wq)).join('')+L('M90 270L150 170H270L200 270ZM200 270L140 140M310 270L262 130',Wq,16)+E(138,134,34,12,Wq)+L('M262 130L300 116',Wq,14)],
+ ['Khinh khí cầu',()=>P('M200 30Q330 40 320 170Q310 240 240 300H160Q90 240 80 170Q70 40 200 30Z',Wq)+P('M200 30Q260 50 250 170Q244 250 220 300H180Q156 250 150 170Q140 50 200 30Z',Wq)+P('M160 300H240L232 320H168Z',Wq)+L('M172 320L176 350M228 320L224 350',K_,4)+R_(164,350,72,54,10,Wq)+C(50,90,24,Wq)+C(80,80,30,Wq)+C(350,260,24,Wq)+C(380,250,30,Wq)]]],
+['🍰','Đồ ăn, hoa lá',[['Bánh sinh nhật',()=>R_(60,250,280,100,16,Wq)+R_(100,170,200,86,16,Wq)+P('M60 270Q60 250 80 250H320Q340 250 340 270Q320 300 300 270Q280 310 250 270Q230 300 200 270Q170 310 150 270Q120 300 100 270Q80 300 60 270Z',Wq)+[140,200,260].map(x=>R_(x-8,110,16,60,4,Wq)+P(`M${x} 70Q${x+16} 94 ${x} 106Q${x-16} 94 ${x} 70Z`,Wq)).join('')+[130,170,230,270].map(x=>C(x,212,12,Wq)).join('')+E(200,356,180,18,Wq)],
+ ['Cây kem',()=>P('M130 220H270L200 400Z',Wq)+C(150,190,54,Wq)+C(250,190,54,Wq)+C(200,120,60,Wq)+C(200,46,20,Wq)+[[180,110],[220,100],[200,140],[140,180],[260,180]].map(p=>R_(p[0]-9,p[1]-4,18,8,4,Wq)).join('')+L('M150 246L226 340M250 246L176 340',K_,4)],
+ ['Quả dứa',()=>[-50,-25,0,25,50].map(a=>P('M200 150Q170 80 200 20Q230 80 200 150Z',Wq,`transform="rotate(${a} 200 150)"`)).join('')+E(200,260,90,120,Wq)+[[200,180],[160,215],[240,215],[200,250],[150,280],[250,280],[200,320],[170,345],[232,345]].map(p=>P(`M${p[0]} ${p[1]-24}l24 24-24 24-24-24Z`,Wq)).join('')],
+ ['Đĩa trái cây',()=>C(120,220,54,Wq)+C(210,190,60,Wq)+C(300,220,54,Wq)+P('M210 134Q220 100 250 104Q246 134 210 134Z',Wq)+P('M250 230Q330 200 360 120Q380 220 280 270Z',Wq)+P('M50 250H370Q350 350 210 350Q70 350 50 250Z',Wq)+P('M50 250H370L362 280H60Z',Wq)+R_(150,350,120,20,8,Wq)],
+ ['Bông hoa',()=>R_(192,220,16,180,4,Wq)+P('M200 340Q120 320 100 260Q180 260 200 340Z',Wq)+P('M200 370Q280 350 300 290Q220 290 200 370Z',Wq)+petal(200,140,8,76,46,30)+C(200,140,44,Wq)+C(186,134,5,K_)+C(214,134,5,K_)+L('M184 152Q200 168 216 152',K_,5)],
+ ['Vườn tu líp',()=>[[90,1],[200,1.2],[310,1]].map(([x,s])=>`<g transform="translate(${x} 380) scale(${s})">${R_(-7,-170,14,170,3,Wq)+P('M0 -20Q-60 -40 -66 -110Q-10 -90 0 -20Z',Wq)+P('M0 -20Q60 -40 66 -110Q10 -90 0 -20Z',Wq)+P('M-46 -260L-20 -220 0 -270 20 -220 46 -260Q60 -160 0 -160Q-60 -160 -46 -260Z',Wq)+P('M0 -270Q34 -210 0 -160Q-34 -210 0 -270Z',Wq)}</g>`).join('')+P('M10 370H390V410H10Z',Wq)],
+ ['Cây nấm',()=>P('M140 230H260Q250 300 280 370H120Q150 300 140 230Z',Wq)+P('M40 230Q60 60 200 60Q340 60 360 230Q200 270 40 230Z',Wq)+C(130,160,28,Wq)+C(210,110,26,Wq)+C(280,170,30,Wq)+C(200,200,18,Wq)+P('M180 370V330Q200 300 220 330V370Z',Wq)+C(160,290,5,K_)+C(240,290,5,K_)+E(200,380,170,16,Wq)],
+ ['Bánh vòng',()=>P('M200 60A150 150 0 1 1 199.900 60ZM200 160A50 50 0 1 0 200.100 160Z',Wq,'fill-rule="evenodd"')+P('M200 84Q270 80 306 140Q344 200 310 250Q290 320 220 326Q150 340 110 286Q60 240 86 170Q110 90 200 84ZM200 160A50 50 0 1 0 200.100 160Z',Wq,'fill-rule="evenodd"')+[[150,130],[250,120],[290,190],[270,260],[200,294],[130,260],[110,190]].map((p,i)=>R_(p[0]-15,p[1]-6,30,12,6,Wq).replace('/>',` transform="rotate(${i*50} ${p[0]} ${p[1]})"/>`)).join('')]]],
+['🏰','Phong cảnh',[['Lâu đài',()=>R_(90,200,220,180,0,Wq)+both(R_(50,140,70,240,0,Wq)+P('M40 140L85 50L130 140Z',Wq)+R_(72,170,26,40,12,Wq)+P('M85 50V24L112 34 85 44Z',Wq))+R_(160,110,80,90,0,Wq)+P('M146 110L200 20 254 110Z',Wq)+C(200,150,18,Wq)+P('M160 380V310Q200 250 240 310V380Z',Wq)+[140,260].map(x=>R_(x-12,230,24,34,10,Wq)).join('')+E(200,392,190,18,Wq)],
+ ['Ngôi nhà',()=>C(340,70,40,Wq)+P('M20 330Q200 290 380 330V390H20Z',Wq)+R_(90,190,200,160,0,Wq)+P('M66 196L190 90 314 196Z',Wq)+R_(240,100,30,60,0,Wq)+R_(166,260,54,90,6,Wq)+C(208,306,5,K_)+[104,236].map(x=>R_(x,220,44,44,4,Wq)+L(`M${x+22} 220v44M${x} 242h44`,K_,4)).join('')+C(340,250,44,Wq)+C(312,270,30,Wq)+C(366,276,30,Wq)+R_(332,290,18,60,3,Wq)+C(256,70,14,Wq)+C(270,44,18,Wq)],
+ ['Cầu vồng',()=>[180,154,128,102,76,50].map(r=>P(`M${200-r} 270A${r} ${r} 0 0 1 ${200+r} 270Z`,Wq)).join('')+C(200,270,26,Wq)+[[40,270],[360,270]].map(([x,y])=>C(x-26,y,28,Wq)+C(x+26,y,28,Wq)+C(x,y-16,36,Wq)).join('')+C(320,60,34,Wq)+[0,45,90,135,180,225,270,315].map(a=>P('M314 14L326 14 320 -6Z',Wq,`transform="rotate(${a} 320 60)"`)).join('')],
+ ['Dưới biển',()=>P('M0 330Q100 300 200 330T400 330V400H0Z',Wq)+[[110,110,1],[290,200,-1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s} 1)">${P('M40 0L84 -34V34Z',Wq)+E(0,0,56,36,Wq)+P('M-4 -34Q20 0 -4 34Q14 34 26 26Q40 0 26 -26Q14 -34 -4 -34Z',Wq)+C(-30,-8,5,K_)}</g>`).join('')+star(90,350,30,Wq)+P('M330 340Q310 280 340 230Q350 280 350 340ZM356 340Q360 260 386 250Q384 300 372 340Z',Wq)+P('M180 340Q170 290 210 290Q250 290 240 340Z',Wq)+L('M196 334L204 300M222 334L214 300',K_,4)+[[60,220,10],[80,190,7],[350,110,12],[330,80,8]].map(p=>C(...p,Wq)).join('')],
+ ['Vũ trụ',()=>C(130,140,80,Wq)+E(130,140,130,26,'none',`stroke="${K_}" stroke-width="16"`)+C(100,110,14,Wq)+C(156,176,18,Wq)+C(320,300,56,Wq)+C(300,280,12,Wq)+C(336,316,16,Wq)+star(300,70,34,Wq)+star(70,300,28,Wq)+star(200,280,18,Wq)+P('M180 370Q200 330 240 340L170 400Z',Wq)],
+ ['Khu vườn',()=>P('M0 270Q200 230 400 270V400H0Z',Wq)+C(60,60,40,Wq)+[[90,330],[200,350],[310,330]].map(([x,y])=>R_(x-5,y-50,10,60,2,Wq)+petal(x,y-66,6,22,17,13)+C(x,y-66,14,Wq)).join('')+`<g transform="translate(290 140)">${both0(E(-34,-22,34,28,Wq)+E(-26,24,24,22,Wq))+E(0,0,9,40,Wq)}</g>`+C(180,70,24,Wq)+C(210,60,32,Wq)+C(244,72,22,Wq)]]],
+['🎄','Noel',[['Ông già Noel',()=>dollSvg(...chLook('n_noel'))],
+ ['Cây thông Noel',()=>R_(176,340,48,50,4,Wq)+P('M200 190L330 350H70Z',Wq)+P('M200 110L300 250H100Z',Wq)+P('M200 50L270 160H130Z',Wq)+star(200,44,32,Wq)+[[180,130],[222,146],[150,226],[206,214],[250,232],[120,326],[180,310],[234,326],[284,330]].map(p=>C(...p,13,Wq)).join('')+R_(50,360,70,50,6,Wq)+R_(78,360,14,50,0,Wq)+R_(280,350,80,60,6,Wq)+R_(313,350,14,60,0,Wq)],
+ ['Người tuyết',()=>C(200,310,90,Wq)+C(200,190,66,Wq)+C(200,100,48,Wq)+R_(160,20,80,44,6,Wq)+E(200,64,70,12,Wq)+C(184,92,5,K_)+C(216,92,5,K_)+P('M200 104L246 114 200 118Z',Wq)+P('M150 140Q200 160 250 140L254 160Q200 180 146 160Z',Wq)+P('M220 160H250V230H220Z',Wq)+[196,280,320].map(y=>C(200,y,9,Wq)).join('')+both(L('M140 180L70 130M92 146L66 156',K_,8))+E(200,398,150,14,Wq)],
+ ['Hộp quà',()=>R_(80,190,240,180,8,Wq)+R_(64,150,272,56,8,Wq)+R_(176,150,48,220,0,Wq)+both(P('M200 150Q120 40 90 100Q90 150 200 150Z',Wq)+E(134,112,22,14,Wq,'transform="rotate(20 134 112)"'))+C(200,146,22,Wq)+[[120,240],[130,320],[270,240],[280,320]].map(p=>star(...p,20,Wq)).join('')],
+ ['Chuông Noel',()=>P('M100 280Q130 240 130 170Q140 90 200 90Q260 90 270 170Q270 240 300 280Z',Wq)+R_(84,276,232,34,17,Wq)+C(200,326,22,Wq)+both(P('M196 90Q120 20 96 70Q100 120 196 100Z',Wq))+C(200,92,16,Wq)+L('M136 200Q200 226 264 200',K_,5)+star(200,160,26,Wq)],
+ ['Tất Noel',()=>P('M130 90H250V250Q260 280 320 290Q360 310 330 350Q300 370 220 350Q130 330 130 240Z',Wq)+R_(112,50,156,56,16,Wq)+P('M220 350Q190 344 170 326Q200 280 250 272Q270 286 300 288Q260 310 250 355Z',Wq)+star(190,180,30,Wq)+C(170,130,9,Wq)+C(214,132,9,Wq)+C(160,240,9,Wq)+C(222,236,9,Wq)],
+ ['Tuần lộc',()=>dollSvg(...chLook('n_loc'))],['Tinh linh Kẹo',()=>dollSvg(...chLook('n_elf'))]]],
+['✏️','Vẽ tự do',[['Tờ giấy trắng',()=>R_(0,0,400,400,0,Wq)],['Khung trái tim',()=>P('M200 360Q30 240 40 140Q56 50 130 54Q180 60 200 110Q220 60 270 54Q344 50 360 140Q370 240 200 360Z',Wq)],['Khung ngôi sao',()=>star(200,210,190,Wq)],['Quả trứng',()=>P('M200 30Q330 130 330 250Q320 380 200 380Q80 380 70 250Q70 130 200 30Z',Wq)]]]];
+const PKEY='goc-choi-ve';let PS={};try{PS=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
+const keepP=()=>{const j=JSON.stringify(PS);try{localStorage.setItem(PKEY,j)}catch(e){}try{idb(s=>s.put(j,'ve')).catch(()=>{})}catch(e){}};
+(async()=>{try{if(!Object.keys(PS).length){const j=await idb(s=>s.get('ve'));if(j)PS=JSON.parse(j)}}catch(e){}})();
+// Biến hình vẽ thành nét: vùng nào tô được thì có data-z
+const line=html=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.innerHTML=html;v.querySelectorAll('text').forEach(e=>e.remove());let z=0;
+ v.querySelectorAll('path,circle,ellipse,rect').forEach(e=>{const f=e.getAttribute('fill'),st=e.getAttribute('stroke'),w=+e.getAttribute('stroke-width')||0,r=+e.getAttribute('r')||99;e.removeAttribute('class');e.removeAttribute('opacity');
+  if(f==='none'||!f&&st){if(w>=9&&st!==K_&&st!=='#4a4654'){const b=e.cloneNode();b.setAttribute('stroke',K2);b.setAttribute('stroke-width',w+5);b.removeAttribute('stroke-dasharray');e.before(b);e.removeAttribute('stroke-dasharray');e.setAttribute('stroke','#ffffff');e.dataset.z='s'+z++}else e.setAttribute('stroke',K2);return}
+  if(f==='transparent'||/^#[0-9a-f]{4}$/i.test(f)){e.remove();return}
+  if(f===K_||f==='#333'||r<=6&&/^#f{3,6}$/.test(f))return;
+  e.setAttribute('fill','#ffffff');e.setAttribute('stroke',K2);e.setAttribute('stroke-width','2.500');e.setAttribute('vector-effect','non-scaling-stroke');e.setAttribute('stroke-linejoin','round');e.dataset.z='f'+z++});return v.innerHTML};
+const LC={},pkey=(a,b)=>a+'.'+b,picOf=k=>{const[a,b]=k.split('.');return PICS[a][2][b]},lineOf=k=>LC[k]??=line(picOf(k)[1]());
+const ink=o=>(o.k||[]).map(([c,w,p])=>`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`).join('')+(o.s||[]).map(([i,x,y,s])=>em(STK[i]||'⭐',x,y,s).replace('<text ','<text pointer-events="none" ')).join('');
+const fillZ=(v,z,val)=>{const e=v.querySelector(`[data-z="${z}"]`);if(!e)return;v.querySelector(`[data-o="${z}"]`)?.remove();const[c,p]=(val||'#ffffff|').split('|'),at=z[0]==='s'?'stroke':'fill';e.setAttribute(at,c);if(p){const o=e.cloneNode();delete o.dataset.z;o.dataset.o=z;o.setAttribute(at,`url(#pt-${p})`);o.setAttribute('pointer-events','none');e.after(o)}};
+const paintSvg=(v,k)=>{const o=PS[k]||{};v.innerHTML=`<g class="art">${lineOf(k)}</g><g class="ink">${ink(o)}</g>`;for(const z in o.f||{})fillZ(v,z,o.f[z]);const b=v.querySelector('.art').getBBox(),m=Math.max(b.width,b.height)*.05;v.setAttribute('viewBox',`${b.x-m} ${b.y-m} ${b.width+2*m} ${b.height+2*m}`)};
+let pk='',ptab=0,pc='#e8396b',pp='',tool='do',und=[],cheer=false;
+const drawPick=()=>{pk='';$('pwork').hidden=true;$('ppick').hidden=false;$('ptabs').innerHTML=PICS.map((p,i)=>`<button data-t="${i}" aria-pressed="${i===ptab}">${p[0]} ${p[1]}</button>`).join('');
+ $('pgrid').innerHTML=PICS[ptab][2].map((p,i)=>`<button data-q="${pkey(ptab,i)}" aria-label="${p[0]}"><svg aria-hidden="true"></svg></button>`).join('');$('pgrid').querySelectorAll('[data-q]').forEach(b=>paintSvg(b.firstElementChild,b.dataset.q));$('pgrid').scrollTop=0};
+const drawTools=()=>{$('ptool').innerHTML=[['do','🪣','Đổ màu'],['co','🖌️','Cọ vẽ'],['dan','🦋','Dán hình'],['und','↩️','Lùi lại'],['moi','🧽','Tờ mới']].map(t=>`<button data-u="${t[0]}" aria-label="${t[2]}" aria-pressed="${t[0]===tool}">${t[1]}</button>`).join('');
+ $('ppal').hidden=tool==='dan';$('ppat').innerHTML=tool==='do'?PTN.map(p=>`<button data-p="${p[0]}" aria-label="Kiểu ${p[1]}" aria-pressed="${p[0]===pp}"><svg viewBox="0 0 60 60" aria-hidden="true">${P('M0 0H60V60H0Z',pc==='#ffffff'?'#ffd0dd':pc)}${p[0]?P('M0 0H60V60H0Z',`url(#pt-${p[0]})`):''}</svg></button>`).join(''):tool==='co'?[6,12,22,36].map(w=>`<button data-w="${w}" aria-label="Cọ cỡ ${w}" aria-pressed="${w===bw}"><svg viewBox="0 0 60 60" aria-hidden="true">${C(30,30,4+w*.6,pc)}</svg></button>`).join(''):STK.map((s,i)=>`<button data-k="${i}" class="em" aria-pressed="${i===stk}">${s}</button>`).join('');
+ $('ppal').innerHTML=PAL.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="Màu ${CN[c]}" aria-pressed="${c===pc}"></button>`).join('')};
+let bw=12,stk=0;
+const openPic=k=>{pk=k;und=[];cheer=false;$('ppick').hidden=true;$('pwork').hidden=false;drawTools();$('ppat').scrollLeft=0;paintSvg($('pcan'),k);say(['vi',k.split('.')[0]==PICS.length-1?'Con vẽ gì cũng được nhé!':'Mình tô '+picOf(k)[0].toLowerCase()+' nhé!'])};
+const drawPaint=()=>{pk?openPic(pk):drawPick()};
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){ptab=+b.dataset.t;sfx.pop();const x=$('ptabs').scrollLeft;drawPick();$('ptabs').scrollLeft=x;say(['vi',PICS[ptab][1]])}});
+$('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){sfx.pop();openPic(b.dataset.q)}});
+$('pback').addEventListener('click',()=>{sfx.pop();drawPick()});
+$('ppal').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pc=b.dataset.c;const x=$('ppat').scrollLeft;drawTools();$('ppat').scrollLeft=x;sfx.pop();say(['vi','Màu '+CN[pc]])}});
+$('ppat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.w)bw=+d.w;else if(d.k)stk=+d.k;else pp=d.p;const x=$('ppat').scrollLeft;drawTools();$('ppat').scrollLeft=x;sfx.pop()});
+const snapP=()=>{und.push(JSON.stringify(PS[pk]||{}));if(und.length>40)und.shift()};
+$('ptool').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;sfx.pop();
+ if(u==='und'){if(und.length){PS[pk]=JSON.parse(und.pop());keepP();paintSvg($('pcan'),pk)}}
+ else if(u==='moi'){snapP();PS[pk]={};keepP();paintSvg($('pcan'),pk);say(['vi','Tờ mới đây! Bấm lùi lại nếu con muốn lấy tranh cũ.'])}
+ else{tool=u;drawTools();$('ppat').scrollLeft=0;say(['vi',b.getAttribute('aria-label')])}});
+const pp2=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pcan').getScreenCTM().inverse());return[Math.round(p.x*2)/2,Math.round(p.y*2)/2]};
+let pen=null;const unit=()=>{const v=$('pcan').viewBox.baseVal;return Math.max(v.width,v.height)/400};
+$('pcan').addEventListener('pointerdown',e=>{if(!pk||pen)return;e.preventDefault();const o=PS[pk]??={};
+ if(tool==='do'){const z=e.target.closest('[data-z]')?.dataset.z;if(!z)return;snapP();(o.f??={})[z]=pc+'|'+pp;fillZ($('pcan'),z,o.f[z]);keepP();sfx.pop();
+  const n=$('pcan').querySelectorAll('[data-z]').length;if(!cheer&&n>2&&Object.keys(o.f).length>=n*.8){cheer=true;conf();sfx.yes();say(['vi',praise(1)+' Tranh đẹp quá!'])}}
+ else if(tool==='dan'){snapP();const[x,y]=pp2(e);(o.s??=[]).push([stk,x,y,Math.round(56*unit())]);if(o.s.length>40)o.s.shift();$('pcan').querySelector('.ink').innerHTML=ink(o);keepP();sfx.pop()}
+ else{snapP();pen={id:e.pointerId,pts:[pp2(e)]};try{$('pcan').setPointerCapture(e.pointerId)}catch(_){}(o.k??=[]).push([pc,Math.round(bw*unit()*10)/10,'']);if(o.k.length>200)o.k.shift();stroke()}});
+const stroke=()=>{const o=PS[pk],s=o.k.at(-1);s[2]=pen.pts.map(p=>p.join()).join(' ')+(pen.pts.length<2?` ${pen.pts[0][0]+.1},${pen.pts[0][1]}`:'');if(!pen.el){$('pcan').querySelector('.ink').innerHTML=ink(o);pen.el=$('pcan').querySelectorAll('.ink polyline')[o.k.length-1]}pen.el.setAttribute('points',s[2])};
+$('pcan').addEventListener('pointermove',e=>{if(!pen||e.pointerId!==pen.id)return;const p=pp2(e),l=pen.pts.at(-1);if(Math.hypot(p[0]-l[0],p[1]-l[1])<3*unit())return;pen.pts.push(p);stroke()});
+for(const t of['pointerup','pointercancel'])$('pcan').addEventListener(t,e=>{if(pen&&e.pointerId===pen.id){pen=null;keepP()}});
+
 /* ---------- Đàn piano: giai điệu đều thuộc phạm vi công cộng ---------- */
 const NC=['#ff6b6b','#ffa14d','#ffd84d','#6fd08c','#5cc3f0','#a596f2','#ff9fd0'],DO=['Đồ','Rê','Mi','Fa','Son','La','Si'],WH=[0,2,4,5,7,9,11];
 const SONG=[['tudo','🎹','Tự do',''],
@@ -1094,16 +1219,18 @@ $('test').addEventListener('click',()=>{sfx.yes();say(['vi','Xin chào! Hai cộ
 const drawSnow=()=>{$('snow').innerHTML=xmas()?Array.from({length:26},(_,i)=>`<i style="left:${i*4}%;--x:${i%5*14-28}px;scale:${(.5+i%4*.25)};animation-duration:${8+i%6*1.7}s;animation-delay:${-i*1.3}s"></i>`).join(''):''};
 $('xm').addEventListener('click',()=>{S.set.th=xmas()?'':'noel';save();drawHome();sfx.yes();if(xmas()){say(['vi','Ông già Noel đến rồi!'])}});
 const drawHome=()=>{const l=xmas()?{...S.look,back:'n_lang',head:S.look.head==='no'?'noel':S.look.head}:S.look;$('xm').setAttribute('aria-pressed',xmas());drawSnow();
- $('goPia').innerHTML=`<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H600V640H0Z" fill="#b9a5f0"/>${C(90,120,60,'#c9b8f6')+C(520,90,90,'#c9b8f6')+C(500,560,120,'#a890e8')}<g transform="translate(300 310) rotate(-7) scale(.78)">${P('M-215 -120H215Q235 -120 235 -100V120H-235V-100Q-235 -120 -215 -120Z','#e8396b')+NC.map((c,i)=>P(`M${-210+i*60} -70h56v165q0 14 -14 14h-28q-14 0 -14 -14Z`,'#fff')+C(-182+i*60,78,18,c)).join('')+[0,1,3,4,5].map(i=>P(`M${-170+i*60} -70h36v92q0 8 -8 8h-20q-8 0 -8 -8Z`,'#33202c')).join('')}</g><g fill="#fff" font-size="96" font-weight="800"><text x="110" y="180">♪</text><text x="430" y="170" fill="#ffd65c">♫</text></g></svg><b>Đàn piano</b>`;
+ $('goPnt').innerHTML=`<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P('M0 0H600V640H0Z','#bfe9dc')+C(80,90,80,'#d3f1e8')+C(540,560,120,'#a5dccb')}<g transform="translate(300 300) rotate(5)">${R_(-170,-190,340,370,24,'#ffffff')}<g transform="translate(-150 -150) scale(.75)">${petal(200,200,8,96,58,38).replace(/<ellipse/g,'<ellipse').split('/>').filter(Boolean).map((x,i)=>x.replace('fill="#fff"',`fill="${i<5?NC[i]:'#fff'}" stroke="#4a2a3a" stroke-width="6"`)+'/>').join('')+C(200,200,56,'#ffd84d')+C(182,192,7,K_)+C(218,192,7,K_)+L('M180 216Q200 236 220 216',K_,7)}</g></g><g transform="translate(440 420) rotate(35)">${R_(-16,-190,32,150,12,'#ff8a3d')+R_(-20,-50,40,34,4,'#dfe6ee')+P('M-20 -16H20Q24 20 0 50Q-24 20 -20 -16Z','#e8396b')}</g></svg><b>Tô màu</b>`;
+ $('goPia').innerHTML=`<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0H600V640H0Z" fill="#b9a5f0"/>${C(90,120,60,'#c9b8f6')+C(520,90,90,'#c9b8f6')+C(500,560,120,'#a890e8')}<g transform="translate(300 300) rotate(-7) scale(.74)">${P('M-215 -120H215Q235 -120 235 -100V120H-235V-100Q-235 -120 -215 -120Z','#e8396b')+NC.map((c,i)=>P(`M${-210+i*60} -70h56v165q0 14 -14 14h-28q-14 0 -14 -14Z`,'#fff')+C(-182+i*60,78,18,c)).join('')+[0,1,3,4,5].map(i=>P(`M${-170+i*60} -70h36v92q0 8 -8 8h-20q-8 0 -8 -8Z`,'#33202c')).join('')}</g><g fill="#fff" font-size="96" font-weight="800"><text x="110" y="180">♪</text><text x="430" y="170" fill="#ffd65c">♫</text></g></svg><b>Đàn piano</b>`;
  $('goGirl').innerHTML=`<svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${it('back',l)}</svg><svg viewBox="0 0 400 760" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${dollSvg(l,S.col)}</svg><b>Tủ đồ</b>`;
  $('goBoy').innerHTML=`<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${land(600,640,400)}${P('M0 392Q200 372 360 396T600 388V640H0Z',xmas()?'#ffffff':'#e9a13b')}${P('M0 452Q240 430 600 456V640H0Z',xmas()?'#d3e6f3':'#c97b26')}<g transform="translate(330 420) scale(1.300)">${`<g transform="translate(-60 -158) scale(.8)">${rock('#e2262e',38)}</g><g transform="translate(-10 -146) scale(.8)">${rock('#1f6fe0',38)}</g><g transform="translate(-108 -146) scale(.8)">${rock('#ffd21f',38)}</g>`}${dump('#2fa84a')}</g><g transform="translate(150 505)">${rock('#ff8420')}</g><g transform="translate(450 510)">${rock('#8b46c4')}</g></svg><b>Công trường</b>`};
 let okPar=false;
 function go(h,par){okPar=!!par;if(location.hash.slice(1)!==h){if(h)location.hash=h;else history.replaceState(null,'',location.pathname+location.search)}show()}
 function show(){let h=location.hash.slice(1);if(h==='phu-huynh'&&!okPar)h='';
  hush();clearTimeout(idle);G=null;cancelAnimationFrame(raf);$('quiz').hidden=true;Q=null;$('fx').innerHTML='';
- $('home').hidden=!['','home'].includes(h)&&['tu-do','cong-truong','dan','phu-huynh'].includes(h);$('dress').hidden=h!=='tu-do';$('boy').hidden=h!=='cong-truong';$('pia').hidden=h!=='dan';stopDemo();$('par').hidden=h!=='phu-huynh';
- drawLv();if(!$('home').hidden)drawHome();else if(h==='tu-do')drawAll();else if(h==='cong-truong')startBoy();else if(h==='dan')drawPia();else drawPar()}
+ $('home').hidden=!['','home'].includes(h)&&['tu-do','cong-truong','dan','to-mau','phu-huynh'].includes(h);$('dress').hidden=h!=='tu-do';$('boy').hidden=h!=='cong-truong';$('pia').hidden=h!=='dan';$('paint').hidden=h!=='to-mau';stopDemo();$('par').hidden=h!=='phu-huynh';
+ drawLv();if(!$('home').hidden)drawHome();else if(h==='tu-do')drawAll();else if(h==='cong-truong')startBoy();else if(h==='dan')drawPia();else if(h==='to-mau')drawPaint();else drawPar()}
 $('goGirl').addEventListener('click',()=>{sfx.pop();go('tu-do');say(['vi','Hôm nay mình mặc gì nhỉ?'])});
+$('goPnt').addEventListener('click',()=>{sfx.pop();pk='';go('to-mau');say(['vi','Con muốn tô tranh nào?'])});
 $('goPia').addEventListener('click',()=>{wake();sfx.pop();go('dan');say(['vi','Mình cùng đánh đàn nào!'])});
 $('goBoy').addEventListener('click',()=>{sfx.pop();go('cong-truong')});
 addEventListener('hashchange',show);
