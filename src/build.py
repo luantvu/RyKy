@@ -25,9 +25,11 @@ open(out+'/index.html','w').write(s)
 json.dump({"name":"RyKy","short_name":"RyKy","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#ffe9d6","theme_color":"#ffe9d6","icons":[{"src":f"icon-{n}.png?v=3","sizes":f"{n}x{n}","type":"image/png"} for n in(192,512)]},open(out+'/manifest.webmanifest','w'),ensure_ascii=False)
 v=hashlib.sha1(s.encode()).hexdigest()[:8]
 files=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']+list(names.values())
-open(out+'/sw.js','w').write(f"""const V='goc-choi-{v}',F={json.dumps(files)};
-addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('goc-choi-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+thu=sorted('thu1/'+x for x in os.listdir(os.path.join(out,'thu1')))
+open(out+'/sw.js','w').write(f"""const V='goc-choi-{v}',F={json.dumps(files)},B='ryky-thu1',T={json.dumps(thu)};
+// Thú nhồi bông để ở kho riêng, chỉ tải hình còn thiếu
+addEventListener('install',e=>e.waitUntil(caches.open(B).then(async c=>{{for(const x of T)if(!await c.match(x))await c.add(x)}}).catch(()=>{{}}).then(()=>caches.open(V)).then(c=>c.addAll(F)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('goc-choi-')&&x!==V)||(x.startsWith('ryky-thu')&&x!==B)).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // Trang: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
 // Giọng thu sẵn nằm ở kho riêng để cập nhật game không phải tải lại
 const vo=async(q,u)=>{{const c=await caches.open('ryky-voice');if(u.endsWith('.json')){{try{{const r=await fetch(q);if(r.ok)await c.put(q,r.clone());return r}}catch(e){{return (await c.match(q))||Response.error()}}}}

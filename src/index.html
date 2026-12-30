@@ -339,6 +339,9 @@ section{position:absolute;inset:0;overflow:hidden}
 @media(orientation:landscape) and (min-height:481px){#more span{font-size:clamp(34px,min(9vw,6vh),92px)}#home #more button{gap:0}}
 @media(max-height:480px){#gb.g-tim,#gb.g-tron,#gb.g-noi,#gb.g-mecung{flex-wrap:nowrap!important}.cantim{flex-direction:column;gap:6px}.sao{flex-direction:column;font-size:26px}.canh{height:100%}.noi{height:100%}.hang{flex:1}.hang button{height:36vh}.hang span{font-size:24vh}.g-dicho .order{flex:0 1 26%;flex-direction:column}.g-dicho .its.ke,.g-dicho .gopt{flex:0 1 38%;max-width:38%}.g-dicho .gio{flex:0 1 30%;flex-direction:column-reverse;height:92%}.its.ke button{width:72px;height:72px;font-size:46px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* Thú nhồi bông thay cho hình con vật của máy */
+.nbg{display:inline-block;width:1.16em;height:1.16em;margin:0 .03em;vertical-align:-.24em;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.ani .nbg{transform-origin:50% 92%;animation:dua 1.9s ease-in-out infinite alternate}@keyframes dua{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg) scale(1.02)}}@media (prefers-reduced-motion:reduce){.ani .nbg{animation:none}}
 </style>
 </head>
 <body>
@@ -1576,7 +1579,7 @@ const BASE=[()=>E(200,250,170,34,'#e8d5c8')+P('M60 130V220Q60 256 200 256T340 22
  ()=>E(200,258,150,24,'#e8d5c8')+P('M84 130V222Q84 252 200 252T316 222V130Z','#b7e0a0')+[112,148,186,224,262,294].map((x,i)=>C(x,236-Math.abs(i-2.5)*4,13,'#fffdf2')).join('')+E(200,126,116,50,'#d6f0c4')+[106,140,178,222,260,294].map((x,i)=>C(x,140+(2.5-Math.abs(i-2.5))*12,14,'#fffdf2')).join(''),
  ()=>E(200,156,162,104,'#b8763d')+E(200,148,154,96,'#d99a5a')+C(200,146,40,'#ffe9d2')+[[96,120],[130,196],[270,196],[304,120],[200,72],[200,222]].map(p=>C(...p,9,'#fff7ea')).join('')];
 const FEED=[['🐰','Thỏ','🥕','củ cà rốt'],['🐵','Khỉ','🍌','quả chuối'],['🐶','Cún','🦴','khúc xương'],['🐱','Mèo','🐟','con cá'],['🐼','Gấu trúc','🎋','cành tre'],['🐻','Gấu','🍯','hũ mật'],['🐭','Chuột','🧀','miếng phô mai'],['🐔','Gà mái','🌽','bắp ngô'],['🐘','Voi','🍉','miếng dưa hấu'],['🐿️','Sóc','🌰','hạt dẻ'],['🐄','Bò sữa','🌿','bó cỏ'],['🐴','Ngựa','🍎','quả táo'],['🐧','Cánh cụt','🐟','con cá'],['🐨','Gấu túi','🍃','chiếc lá'],['🐷','Lợn','🥬','cây rau'],['🦜','Vẹt','🌻','bông hướng dương'],['🐢','Rùa','🥬','cây rau'],['🦔','Nhím','🍄','cây nấm'],['🦁','Sư tử','🍖','miếng thịt'],['🐝','Ong','🌸','bông hoa'],['🐑','Cừu','🌿','bó cỏ'],['🦒','Hươu cao cổ','🍃','chiếc lá'],['🐥','Gà con','🌾','bông lúa'],['🐯','Hổ','🥩','miếng thịt'],['🦦','Rái cá','🦐','con tôm'],['🦊','Cáo','🍇','chùm nho'],['🐹','Chuột con','🥜','củ lạc'],['🦛','Hà mã','🍉','miếng dưa hấu']];
-const fishS=(c,t)=>`<svg viewBox="-70 -48 140 96" aria-hidden="true">${P('M34 0L68 -32Q60 0 68 32Z',dk(c,.12))+P('M-10 -36Q10 -54 26 -30Z',dk(c,.12))+E(-6,0,52,37,c)+C(-40,-10,8,W_)+C(-42,-10,4,K_)+P('M-8 34Q8 50 22 30Z',dk(c,.12))}${t?`<text x="0" y="${t.length>1?14:16}" text-anchor="middle" font-size="${t.length>1?38:46}" font-weight="800" fill="#fff" stroke="#4a1730" stroke-width="8" paint-order="stroke" stroke-linejoin="round">${t}</text>`:''}</svg>`;
+const fishS=(c,t)=>`<svg viewBox="-70 -48 140 96" aria-hidden="true">${P('M34 0L68 -32Q60 0 68 32Z',dk(c,.12))+P('M-10 -36Q10 -54 26 -30Z',dk(c,.12))+E(-6,0,52,37,c)+C(-33,-10,12.5,W_)+C(-35,-9,8.5,K_)+C(-38,-13,3.4,W_)+C(-32,-5,1.7,W_)+`<path d="M-48 10Q-39 19 -28 12" fill="none" stroke="${K_}" stroke-width="3" stroke-linecap="round"/>`+P('M-8 34Q8 50 22 30Z',dk(c,.12))}${t?`<text x="0" y="${t.length>1?14:16}" text-anchor="middle" font-size="${t.length>1?38:46}" font-weight="800" fill="#fff" stroke="#4a1730" stroke-width="8" paint-order="stroke" stroke-linejoin="round">${t}</text>`:''}</svg>`;
 const MSZ=[4,6,8,12,16];
 const GAMES={
 vui:{name:'Đố vui',bg:'#ffe08a',nopl:1,start(t){$('gb').innerHTML=`<div class="big">🤔</div>`;$('gask').textContent='Đố vui cùng RyKy';gsay=[];quiz(null,null,mkVui(S.vl),q=>{if(live_(t)){if(q){gst++;gdots();if(gst>=5)gend(t);else gnext()}else go('')}})}},
@@ -1920,6 +1923,23 @@ document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 drawSnow();show();
 }
+</script>
+<script>
+// Thú nhồi bông: hình vẽ riêng của RyKy (thu1/*.webp). Tải và giải mã trước khi rảnh, xong mới thay hình; hình nào không tải được thì vẫn hiện hình của máy.
+{const ID='1f431 1f436 1f437 1f404 1f430 1f435 1f981 1f42f 1f43b 1f43c 1f98a 1f43a 1f428 1f42d 1f439 1f43f 1f418 1f992 1f434 1f984 1f993 1f411 1f410 1f403 1f98c 1f994 1f99d 1f406 1f98d 1f99b 1f98f 1f42a 1f998 1f9a5 1f9a6 1f438 1f422 1f40a 1f40d 1f98e 1f996 1f995 1f409 1f425 1f414 1f413 1f983 1f986 1f427 1f989 1f99c 1f985 1f54a 1f9a2 1f9a9 1f99a 1f41f 1f420 1f421 1f433 1f42c 1f988 1f9ad 1f419 1f991 1f980 1f990 1f99e 1f41d 1f41e 1f98b 1f40c 1f41c 1f41b 1f577 1f987 1f997 1f99f 1f982'.split(' '),AL={'1f40e':'1f434','1f405':'1f42f','1f401':'1f42d','1f407':'1f430','1f42e':'1f404'},OK={},giu=[],NS='http://www.w3.org/2000/svg',
+ all=[...ID,...Object.keys(AL)].map(h=>String.fromCodePoint(parseInt(h,16))),RE=new RegExp('('+all.join('|')+')\\uFE0F?','gu'),
+ src=c=>{const h=c.codePointAt(0).toString(16);return OK[AL[h]||h]},BO='script,style,select,textarea,title,#paint,#par';
+ const chu=n=>{const v=n.nodeValue;if(v.length<2)return;RE.lastIndex=0;if(!RE.test(v))return;const p=n.parentElement;if(!p||p.closest(BO))return;
+  if(p.namespaceURI===NS){const m=v.trim().replace('\uFE0F',''),u=all.includes(m)&&src(m);if(!u||p.localName!=='text')return;const s=(+p.getAttribute('font-size')||16)*1.16,x=+p.getAttribute('x')||0,y=(+p.getAttribute('y')||0)-(+p.getAttribute('font-size')||16)*.35,i=document.createElementNS(NS,'image');
+   for(const a of p.attributes)if(!/^(x|y|font-.*|text-anchor)$/.test(a.name))i.setAttribute(a.name,a.value);
+   i.setAttribute('href',u);i.setAttribute('x',p.getAttribute('text-anchor')==='middle'?x-s/2:x);i.setAttribute('y',y-s/2);i.setAttribute('width',s);i.setAttribute('height',s);p.replaceWith(i);return}
+  let k=0,f=null;RE.lastIndex=0;for(const m of v.matchAll(RE)){const u=src(m[1]);if(!u)continue;f=f||document.createDocumentFragment();if(m.index>k)f.append(v.slice(k,m.index));const i=new Image();i.className='nbg';i.alt=m[1];i.draggable=false;i.decoding='async';i.src=u;f.append(i);k=m.index+m[0].length}
+  if(f){if(k<v.length)f.append(v.slice(k));n.replaceWith(f)}},
+ quet=r=>{if(r.nodeType===3)return chu(r);if(r.nodeType!==1||r.matches(BO))return;const w=document.createTreeWalker(r,4),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(chu)},
+ mo=new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.isConnected)quet(n)});
+ const tai=async()=>{const q=[...ID],lam=async()=>{for(let h;h=q.shift();){const i=new Image();i.src='thu1/'+h+'.webp';try{await i.decode();OK[h]=i.src;giu.push(i)}catch(e){}}};await Promise.all([lam(),lam()]);
+  if(giu.length){quet(document.body);mo.observe(document.body,{childList:true,subtree:true})}document.documentElement.dataset.thu=giu.length};
+ document.readyState==='complete'?tai():addEventListener('load',tai)}
 </script>
 </body>
 </html>
