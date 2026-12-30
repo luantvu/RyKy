@@ -1,4 +1,4 @@
-const V='goc-choi-648d289f',F=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "font-0.woff2", "font-1.woff2", "font-2.woff2"];
+const V='goc-choi-e4220b93',F=["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "font-0.woff2", "font-1.woff2", "font-2.woff2"];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('goc-choi-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // Trang: lấy bản mới khi có mạng, mất mạng thì dùng bản đã lưu
