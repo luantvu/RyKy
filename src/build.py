@@ -16,13 +16,13 @@ r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RyKy"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffe9d6">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=4"><link rel="icon" href="icon-180.png?v=4">''')
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=5"><link rel="icon" href="icon-180.png?v=5">''')
 r('initial-scale=1">','initial-scale=1,maximum-scale=1,viewport-fit=cover">')
 r('<style>\n','<style>\n'+'\n'.join(keep)+'\n')
 r('--st:0px;--sb:0px;--sl:0px;--sr:0px;','--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);')
 r('</body>',"<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){let up=0;const had=navigator.serviceWorker.controller,home=()=>['','#home'].includes(location.hash),rl=()=>{if(up&&(home()||document.hidden))location.reload()};navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{});rl()});setInterval(()=>{if(!document.hidden)r.update().catch(()=>{})},600000)}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){up=1;rl()}});addEventListener('hashchange',rl)}</script>\n</body>")
 open(out+'/index.html','w').write(s)
-json.dump({"name":"RyKy","short_name":"RyKy","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#ffe9d6","theme_color":"#ffe9d6","icons":[{"src":f"icon-{n}.png?v=4","sizes":f"{n}x{n}","type":"image/png"} for n in(192,512)]},open(out+'/manifest.webmanifest','w'),ensure_ascii=False)
+json.dump({"name":"RyKy","short_name":"RyKy","lang":"vi","start_url":"./","scope":"./","display":"standalone","background_color":"#ffe9d6","theme_color":"#ffe9d6","icons":[{"src":f"icon-{n}.png?v=5","sizes":f"{n}x{n}","type":"image/png"} for n in(192,512)]},open(out+'/manifest.webmanifest','w'),ensure_ascii=False)
 v=hashlib.sha1(s.encode()).hexdigest()[:8]
 files=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']+list(names.values())
 thu=sorted('thu1/'+x for x in os.listdir(os.path.join(out,'thu1')))
